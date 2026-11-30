@@ -141,6 +141,8 @@ If you would you like to be included on this page, please reach out to the [Apac
 
 [Dagwick](https://github.com/dagwick/dagwick) - A read-only Airflow 3 UI plugin and CLI that grades each DAG from A to F against best-practice checks (retries, timeouts, failure alerts, secrets in DAG files and more) and shows how to fix each one. Teams can reweight, turn off or acknowledge any check. Available on [PyPI](https://pypi.org/project/dagwick/).
 
+[gridpin-orchestrators](https://pypi.org/project/gridpin-orchestrators/) - Geocode a column of addresses inside a DAG without a network call: an offline geocoder that reads one file per country.
+
 &nbsp;
 
 ## Async Providers
