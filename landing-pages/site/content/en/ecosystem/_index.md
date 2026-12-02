@@ -201,6 +201,8 @@ Apache Airflow releases the [Official Apache Airflow Community Chart](https://ai
 
 [CWL-Airflow](https://github.com/Barski-lab/cwl-airflow) - Python package to extend Apache-Airflow 1.10.11 functionality with CWL v1.2 support.
 
+[DAG Doctor](https://mcp.contentsweep.ai/dag-doctor/demos/exported-incident) - Diagnose supported Airflow task failures from exported DAG source and incident context. A reproducible synthetic example links a finding to the evidence in an exported incident.
+
 [DAGify](https://github.com/GoogleCloudPlatform/dagify) - A Python tool which converts Control-M workflows to Airflow DAGs.
 
 [dag-factory](https://github.com/ajbosco/dag-factory) - A library for dynamically generating Apache Airflow DAGs from YAML configuration files.
