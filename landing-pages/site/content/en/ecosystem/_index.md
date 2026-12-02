@@ -65,11 +65,9 @@ If you would you like to be included on this page, please reach out to the [Apac
 
 [Airflow Heroku Deployment](https://github.com/slyapustin/airflow-on-heroku) - Airflow Heroku Deployment allows creating a demo Airflow instance in just a couple of clicks.
 
-[Self-Managed Airflow via CNDI](https://github.com/polyseam/cndi) - Toolkit for deploying Airflow Kubernetes clusters, with support for AWS, GCP, Azure, VMWare, Bare-Metal, and even multi/hybrid cloud support. See [docs](https://docs.cndi.run) for more details.
+[Self-Managed Airflow via CNDI](https://github.com/polyseam/cndi) - Toolkit for deploying Airflow Kubernetes clusters, with support for AWS, GCP, Azure, VMWare, Bare-Metal, and even multi/hybrid cloud support.
 
-[Self-managed Airflow on Amazon EKS](https://github.com/awslabs/data-on-eks/tree/main/schedulers/terraform/self-managed-airflow) - Self-managed Airflow on Amazon EKS provides a guide for deploying self-managed Apache Airflow on [Amazon EKS](https://aws.amazon.com/eks/) with [Terraform](https://www.terraform.io/) using Data on EKS Blueprints with the [Terraform Data add-ons](https://registry.terraform.io/modules/aws-ia/eks-data-addons/aws/latest) module, check out the [Data on EKS Airflow blueprint](https://awslabs.github.io/data-on-eks/docs/blueprints/job-schedulers/self-managed-airflow).
-
-[Amazon MWAA Terraform Module](https://github.com/aws-ia/terraform-aws-mwaa) allows you to deploy Amazon Managed Workflows for Apache Airflow using the official Terraform module. For a full example on how to use Amazon MWAA, check out the [Data on EKS MWAA blueprint](https://awslabs.github.io/data-on-eks/docs/blueprints/job-schedulers/aws-managed-airflow).
+[Amazon MWAA Terraform Module](https://github.com/aws-ia/terraform-aws-mwaa) allows you to deploy Amazon Managed Workflows for Apache Airflow using the official Terraform module.
 
 [Pre-installed Apache Airflow at HOSTKEY](https://hostkey.com/apps/data-science/apache-airflow/) - Ready-to-use Apache Airflow on rented virtual (VPS) or dedicated servers in Europe, the USA and Turkey.
 
@@ -77,7 +75,7 @@ If you would you like to be included on this page, please reach out to the [Apac
 
 ## Third Party Airflow Plugins and Providers
 
-[Astronomer Registry](https://registry.astronomer.io/) - The discovery and distribution hub for Apache Airflow integrations created to aggregate and curate the best bits of the ecosystem.
+[Astronomer Registry](https://airflow.apache.org/registry/) - The discovery and distribution hub for Apache Airflow integrations created to aggregate and curate the best bits of the ecosystem.
 
 [Airflow Plugins](https://github.com/airflow-plugins/) - Central collection of repositories of various plugins for Airflow, including mailchimp, trello, sftp, GitHub, etc.
 
@@ -94,8 +92,6 @@ If you would you like to be included on this page, please reach out to the [Apac
 [Airflow Cloudera Provider](https://github.com/cloudera/cloudera-airflow-plugins/tree/main/cloudera_airflow_provider) - Provides Hooks and Operators to interact and run your workloads onto Cloudera Data Platform Services
 
 [Airflow Alembic Provider](https://github.com/astronomer/airflow-provider-alembic) - Provides Hooks and Operators to run Database Migrations with Alembic
-
-[Airflow Pulumi Provider](https://github.com/astronomer/airflow-provider-pulumi) - Provides Hooks and Operators to manage Infrastructure-as-Code with Pulumi
 
 [Airflow DolphinDB Provider](https://github.com/dolphindb/airflow-provider-dolphindb) - Provides Hooks and Operators to run scripts with [DolphinDB](https://www.dolphindb.com).
 
@@ -177,33 +173,21 @@ Apache Airflow releases the [Official Apache Airflow Community Chart](https://ai
 
 [airflow-diagrams](https://github.com/feluelle/airflow-diagrams) - Auto-generated Diagrams from Airflow DAGs
 
-[airflow-maintenance-dags](https://github.com/teamclairvoyant/airflow-maintenance-dags) - [Clairvoyant](https://clairvoyantsoft.com/) has a repo of Airflow DAGs that operator on Airflow itself, clearing out various bits of the backing metadata store.
+[airflow-maintenance-dags](https://github.com/teamclairvoyant/airflow-maintenance-dags) - A repo of Airflow DAGs that operate on Airflow itself, clearing out various bits of the backing metadata store.
 
 [airflow-parse-bench](https://github.com/AlvaroCavalcante/airflow-parse-bench) - A Python tool (CLI) to measure and compare the parse time of your DAGs in your local machine.
 
-[Amundsen](https://github.com/amundsen-io/amundsen) - Amundsen is a data discovery and metadata platform for improving the productivity of data analysts, data scientists and engineers when interacting with data. It can surface which Airflow task generates a given table.
-
-[Apache-Liminal-Incubating](https://github.com/apache/incubator-liminal) -  Liminal provides a domain-specific-language (DSL) to build ML/AI workflows on top of Apache Airflow. Its goal is to operationalise the machine learning process, allowing data scientists to quickly transition from a successful experiment to an automated pipeline of model training, validation, deployment and inference in production.
-
 [Astro CLI](https://docs.astronomer.io/astro/cli/overview) - The Astro CLI is the easiest way to get a local Airflow server for prototyping and development.
-
-[Astro SDK](https://github.com/astronomer/astro-sdk) - Astro SDK allows rapid and clean development of Extract, Load, Transform workflows using Python and SQL, powered by Apache Airflow and maintained by Astronomer.
-
-[Bilig WorkPaper](https://proompteng.github.io/bilig/airflow-workpaper-dag.html) - Third-party Airflow DAG example for running formula-backed WorkPaper calculations with compact XCom proof and JSON readback verification.
 
 [CWL-Airflow](https://github.com/Barski-lab/cwl-airflow) - Python package to extend Apache-Airflow 1.10.11 functionality with CWL v1.2 support.
 
 [DAGify](https://github.com/GoogleCloudPlatform/dagify) - A Python tool which converts Control-M workflows to Airflow DAGs.
 
-[dag-factory](https://github.com/ajbosco/dag-factory) - A library for dynamically generating Apache Airflow DAGs from YAML configuration files.
-
-[Dag Dependencies viewer](https://github.com/ms32035/airflow-dag-dependencies) - A tool which creates a view to visualize dependencies between the Airflow DAGs
+[dag-factory](https://github.com/astronomer/dag-factory) - A library for dynamically generating Apache Airflow DAGs from YAML configuration files.
 
 [data-dag](https://github.com/rearc-data/data-dag) - A library for building factories to dynamically generate DAGs from data (such as YAML files)
 
-[Databand](https://databand.ai/) - Observability platform built on top of Airflow.
-
-[DataHub](https://datahubproject.io/) - A metadata platform for the modern data stack. It can automatically [collect lineage and other metadata](https://datahubproject.io/docs/metadata-ingestion#lineage-with-airflow) from Airflow.
+[DataHub](https://datahub.com/) - A metadata platform for the modern data stack. It can automatically [collect lineage and other metadata](https://datahub.com/docs/metadata-ingestion#lineage-with-airflow) from Airflow.
 
 [dbt (data build tool)](https://docs.getdbt.com/) - Data transformation tool, [dbt jobs can be scheduled using Airflow](https://docs.getdbt.com/docs/running-a-dbt-project/running-dbt-in-production/#using-airflow).
 
@@ -225,8 +209,6 @@ Apache Airflow releases the [Official Apache Airflow Community Chart](https://ai
 
 [Oozie to Airflow](https://github.com/GoogleCloudPlatform/oozie-to-airflow) - A tool to easily convert between [Apache Oozie](http://oozie.apache.org/) workflows and Apache Airflow workflows.
 
-[Astronomer Orbiter](https://astronomer.github.io/orbiter/) - A framework and tool to convert workflows from different source systems (e.g. Apache Oozie, Control-M, Autosys, CRON, Dag Factory, Luigi) to an Apache Airflow project.
-
 [OpenLineage](https://openlineage.io) - An open standard for the collection of data lineage, which can be used to trace the path of datasets as they traverse multiple systems including Apache Airflow.
 
 [Panda Patrol](https://github.com/aivanzhang/panda_patrol#-panda-patrol) - Test and profile your data right within your Airflow DAGs. With dashboards and alerts already pre-built.
@@ -235,7 +217,6 @@ Apache Airflow releases the [Official Apache Airflow Community Chart](https://ai
 
 [Provero](https://github.com/provero-org/provero) - Declarative data quality engine. Define checks in YAML that compile to batch SQL, with a built-in Apache Airflow provider.
 
-[Redactics](https://www.redactics.com) - A managed appliance (built on Airflow) installed next to your databases that powers a growing collection of data management workflows.
 
 [whirl](https://github.com/godatadriven/whirl) - Fast iterative local development and testing of Apache Airflow workflows.
 
@@ -259,11 +240,11 @@ Apache Airflow releases the [Official Apache Airflow Community Chart](https://ai
 
 [airflow-balancer](https://github.com/airflow-laminar/airflow-balancer) - Utilities for tracking hosts and ports and load balancing DAGs
 
-[mcp-server-apache-airflow](https://github.com/yangkyeongmo/mcp-server-apache-airflow) - [MCP](https://modelcontextprotocol.com) server for Apache Airflow
+[mcp-server-apache-airflow](https://github.com/yangkyeongmo/mcp-server-apache-airflow) - [MCP](https://modelcontextprotocol.io) server for Apache Airflow
 
 [Airflow Schedule Insights](https://github.com/ponderedw/airflow-schedule-insights) - Airflow Plugin from [Ponder](https://newsletter.ponder.co) that can predict the next DAG run for both scheduled DAGs and event-driven DAGs, visualizing everything in a beautiful Gantt chart.
 
-[airflow-mcp-ponder](https://github.com/ponderedw/airflow-mcp) - [MCP](https://modelcontextprotocol.com) server for Apache Airflow with safe and unsafe modes, and can predict next DAG runs if the instance has the Airflow Schedule Insights plugin installed.
+[airflow-mcp-ponder](https://github.com/ponderedw/airflow-mcp) - [MCP](https://modelcontextprotocol.io) server for Apache Airflow with safe and unsafe modes, and can predict next DAG runs if the instance has the Airflow Schedule Insights plugin installed.
 
 [Airflow Schedule Heatmap](https://github.com/rahrajlat/airflow-schedule-heatmap) - An Airflow plugin that visualizes DAG schedules as a heatmap to reveal scheduler load patterns and help distribute pipelines more evenly.
 
