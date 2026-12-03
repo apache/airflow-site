@@ -25,9 +25,7 @@ If you would you like to be included on this page, please reach out to the [Apac
 
 [Astronomer Academy](https://academy.astronomer.io/) - Full courses and certifications available by the Education team at Astronomer
 
-[The Complete Hands-On Introduction to Apache Airflow](https://www.udemy.com/course/the-complete-hands-on-course-to-master-apache-airflow) by Marc Lamberti on Udemy
-
-[Apache Airflow: Complete Hands-On Beginner to Advanced Class](https://www.udemy.com/course/apache-airflow-course) by Alexandra Abbas on Udemy
+[The Complete Hands-On Introduction to Apache Airflow 3](https://www.udemy.com/course/the-complete-hands-on-course-to-master-apache-airflow) by Marc Lamberti on Udemy
 
 [Apache Airflow: Hands-On Course](https://prepare.sh/course/apache-airflow) by Prepare.sh - Build real DAGs, operators, scheduling and task data passing in hands-on tutorials running on a real Airflow environment (free lessons; hands-on tutorials on the paid plan)
 
@@ -39,11 +37,11 @@ If you would you like to be included on this page, please reach out to the [Apac
 
 [Astro](https://www.astronomer.io/product) - Provided by Astronomer, Astro is the modern data orchestration platform, powered by Apache Airflow. Astro enables data engineers, data scientists, and data analysts to build, run, and observe pipelines-as-code.
 
-[Google Cloud Composer](https://cloud.google.com/composer) - Managed Apache Airflow service on Google Cloud Platform
+[Managed Service for Apache Airflow (formerly Cloud Composer)](https://cloud.google.com/products/managed-service-for-apache-airflow) - Managed Apache Airflow service on Google Cloud Platform
 
 [Amazon Managed Workflows for Apache Airflow](https://aws.amazon.com/managed-workflows-for-apache-airflow) - Managed Apache Airflow on Amazon Web Services (AWS)
 
-[Yandex Managed Service for Apache Airflow](https://cloud.yandex.com/en/services/managed-airflow) - Managed Apache Airflow on Yandex Cloud
+[Yandex Managed Service for Apache Airflow](https://yandex.cloud/en/services/managed-airflow) - Managed Apache Airflow on Yandex Cloud
 
 [STACKIT Workflows](https://docs.stackit.cloud/products/data-and-ai/workflows/) - Managed Apache Airflow on STACKIT Cloud
 
@@ -61,8 +59,6 @@ If you would you like to be included on this page, please reach out to the [Apac
 
 ## Other deployments methods
 
-[Airflow Heroku Deployment](https://github.com/slyapustin/airflow-on-heroku) - Airflow Heroku Deployment allows creating a demo Airflow instance in just a couple of clicks.
-
 [Self-Managed Airflow via CNDI](https://github.com/polyseam/cndi) - Toolkit for deploying Airflow Kubernetes clusters, with support for AWS, GCP, Azure, VMWare, Bare-Metal, and even multi/hybrid cloud support.
 
 [Amazon MWAA Terraform Module](https://github.com/aws-ia/terraform-aws-mwaa) allows you to deploy Amazon Managed Workflows for Apache Airflow using the official Terraform module.
@@ -73,9 +69,7 @@ If you would you like to be included on this page, please reach out to the [Apac
 
 ## Third Party Airflow Plugins and Providers
 
-[Astronomer Registry](https://airflow.apache.org/registry/) - The discovery and distribution hub for Apache Airflow integrations created to aggregate and curate the best bits of the ecosystem.
-
-[Airflow Plugins](https://github.com/airflow-plugins/) - Central collection of repositories of various plugins for Airflow, including mailchimp, trello, sftp, GitHub, etc.
+[Airflow Registry](https://airflow.apache.org/registry/) - The discovery and distribution hub for Apache Airflow integrations created to aggregate and curate the best bits of the ecosystem.
 
 [Airflow OpenMLDB Provider](https://github.com/4paradigm/OpenMLDB/tree/main/extensions/airflow-provider-openmldb) - Airflow OpenMLDB Provider containing Operators for Feature Extraction on OpenMLDB.
 
@@ -149,7 +143,7 @@ Apache Airflow releases the [Official Apache Airflow Community Chart](https://ai
 
 [User Community Chart](https://github.com/airflow-helm/charts) - the user community managed chart that has existed since 2018 and was previously called [stable/airflow](https://github.com/helm/charts/tree/master/stable/airflow) on the official (now deprecated) Helm Charts repo.
 
-[Bitnami Chart](https://github.com/bitnami/charts/tree/master/bitnami/airflow) - Bitnami manages a number of charts and the Airflow chart is one of those
+[Bitnami Chart](https://github.com/bitnami/charts/tree/main/bitnami/airflow) - Bitnami manages a number of charts and the Airflow chart is one of those
 
 [Astronomer Chart](https://github.com/astronomer/airflow-chart) - The chart managed by Astronomer Chart. This was the original chart that the Official Airflow Community chart is based on (it was donated by Astronomer)
 
@@ -159,31 +153,21 @@ Apache Airflow releases the [Official Apache Airflow Community Chart](https://ai
 
 [ADA](https://github.com/IBM/ada) - A microservice created to retrieve analytics metrics from an Airflow database instance.
 
-[as-scraper](https://github.com/Avila-Systems/as-scraper) - An integration with Selenium to build & maintain web scrapers inside Airflow.
-
-[afctl](https://github.com/qubole/afctl) - A CLI tool that includes everything required to create, manage and deploy airflow projects faster and smoother.
+[as-scraper-airflow](https://github.com/Avila-Systems/as-scraper-airflow) - An integration with Selenium to build & maintain web scrapers inside Airflow.
 
 [airflint](https://github.com/feluelle/airflint) - Enforce Best Practices for all your Airflow DAGs.
-
-[airflow-aws-executors](https://github.com/aelzeiny/airflow-aws-executors) - Run Airflow Tasks directly on AWS Batch, AWS Fargate, or AWS ECS; provisioning less infra is more.
 
 [airflow-code-editor](https://github.com/andreax79/airflow-code-editor) - A tool for Apache Airflow that allows you to edit DAGs in browser.
 
 [airflow-diagrams](https://github.com/feluelle/airflow-diagrams) - Auto-generated Diagrams from Airflow DAGs
 
-[airflow-maintenance-dags](https://github.com/teamclairvoyant/airflow-maintenance-dags) - A repo of Airflow DAGs that operate on Airflow itself, clearing out various bits of the backing metadata store.
-
 [airflow-parse-bench](https://github.com/AlvaroCavalcante/airflow-parse-bench) - A Python tool (CLI) to measure and compare the parse time of your DAGs in your local machine.
 
 [Astro CLI](https://www.astronomer.io/docs/astro/cli/overview) - The Astro CLI is the easiest way to get a local Airflow server for prototyping and development.
 
-[CWL-Airflow](https://github.com/Barski-lab/cwl-airflow) - Python package to extend Apache-Airflow 1.10.11 functionality with CWL v1.2 support.
-
 [DAGify](https://github.com/GoogleCloudPlatform/dagify) - A Python tool which converts Control-M workflows to Airflow DAGs.
 
 [dag-factory](https://github.com/astronomer/dag-factory) - A library for dynamically generating Apache Airflow DAGs from YAML configuration files.
-
-[data-dag](https://github.com/rearc-data/data-dag) - A library for building factories to dynamically generate DAGs from data (such as YAML files)
 
 [DataHub](https://datahub.com/) - A metadata platform for the modern data stack. It can automatically [collect lineage and other metadata](https://docs.datahub.com/docs/lineage/airflow) from Airflow.
 
@@ -201,7 +185,7 @@ Apache Airflow releases the [Official Apache Airflow Community Chart](https://ai
 
 [Marquez](https://marquezproject.ai) - Marquez is an open source metadata service that maintains data provenance, shows how datasets are consumed and produced and centralizes dataset lifecycle management. Marquez can be used with Apache Airflow as an OpenLineage backend.
 
-[Meltano](https://www.meltano.com/) - Open source, self-hosted, CLI-first, debuggable, and extensible ELT tool that embraces [Singer](https://www.singer.io) for extraction and loading, leverages [dbt](https://www.getdbt.com) for transformation, and [integrates with Airflow for orchestration](https://meltano.com/#orchestration).
+[Meltano](https://www.meltano.com/) - Open source, self-hosted, CLI-first, debuggable, and extensible ELT tool that embraces [Singer](https://www.singer.io) for extraction and loading, leverages [dbt](https://www.getdbt.com) for transformation, and [integrates with Airflow for orchestration](https://docs.meltano.com/guide/orchestration).
 
 [Nexla](https://www.nexla.com/) - Build, transform, and manage data flows to and from databases, APIs, streams, SaaS services, events, and even emails. Use Nexla's Airflow Operator to trigger flows to start in other Operators when your Nexla flow finishes running.
 
