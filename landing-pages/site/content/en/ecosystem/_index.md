@@ -89,7 +89,7 @@ If you would you like to be included on this page, please reach out to the [Apac
 
 [Airflow Cloudera Provider](https://github.com/cloudera/cloudera-airflow-plugins/tree/main/cloudera_airflow_provider) - Provides Hooks and Operators to interact and run your workloads onto Cloudera Data Platform Services
 
-[Airflow Alembic Provider](https://github.com/astronomer/airflow-provider-alembic) - Provides Hooks and Operators to run Database Migrations with Alembic
+[Airflow Alembic Provider](https://github.com/astronomer/apache-airflow-providers-alembic) - Provides Hooks and Operators to run Database Migrations with Alembic
 
 [Airflow DolphinDB Provider](https://github.com/dolphindb/airflow-provider-dolphindb) - Provides Hooks and Operators to run scripts with [DolphinDB](https://www.dolphindb.com).
 
@@ -101,7 +101,7 @@ If you would you like to be included on this page, please reach out to the [Apac
 
 [Airflow Couchbase Provider](https://github.com/Couchbase-Ecosystem/airflow-providers-couchbase) - Provides Hook to seamlessly interact with Couchbase databases, execute queries, manage documents, and more.
 
-[Airflow SAP HANA Provider](https://github.com/j6takish/airflow-provider-sap-hana) - Provides Hook to interact with SAP HANA. Allows the use of the Airflow SQL Operators and database hook methods, including methods which interact with sqlalchemy.
+[Airflow SAP HANA Provider](https://github.com/jtakish/airflow-provider-sap-hana) - Provides Hook to interact with SAP HANA. Allows the use of the Airflow SQL Operators and database hook methods, including methods which interact with sqlalchemy.
 
 [Airflow Postgres CSV](https://github.com/Redevil10/airflow-postgres-csv) - Airflow operators for bulk PostgreSQL ↔ CSV transfers using PostgreSQL's native `COPY` command. Provides `PostgresToCsvOperator` and `CsvToPostgresOperator` with support for gzip compression, parameterised queries, and SQL file loading. Available on [PyPI](https://pypi.org/project/airflow-postgres-csv/).
 
@@ -123,7 +123,7 @@ If you would you like to be included on this page, please reach out to the [Apac
 
 [Airflow Inbound Webhooks Provider](https://github.com/dheerajturaga/airflow-provider-inbound-webhooks) - Adds an endpoint to the Airflow API server that verifies incoming webhooks and turns each delivery into an asset event that Dags can schedule on, with no relay service or polling sensors. GitHub, GitLab and Jira are built in, and any service that signs with HMAC-SHA256 or sends a secret header works through a connection. Supports Airflow 3.1.1+. Available on [PyPI](https://pypi.org/project/airflow-provider-inbound-webhooks/).
 
-[Airflow rivet Provider](https://github.com/panchenkoai/airflow-provider-rivet) - Provides Operators and DAG builders that run [rivet](https://github.com/panchenkoai/rivet) batch and CDC extracts from PostgreSQL, MySQL, SQL Server, Oracle and MongoDB to S3, GCS, Azure Blob or local disk, and loads into BigQuery, Snowflake and ClickHouse; failures map to Airflow retries with rivet's error code and action.
+[Airflow rivet Provider](https://github.com/rivet-lab/airflow-provider-rivet) - Provides Operators and DAG builders that run [rivet](https://github.com/rivet-lab/rivet) batch and CDC extracts from PostgreSQL, MySQL, SQL Server, Oracle and MongoDB to S3, GCS, Azure Blob or local disk, and loads into BigQuery, Snowflake and ClickHouse; failures map to Airflow retries with rivet's error code and action.
 
 [Airflow CoworkingView Provider](https://github.com/coworkingview/flex-office-data/tree/main/integrations/airflow) - Provides a Hook and Operator to fetch flexible-office price-index rates for a city from the public [CoworkingView](https://coworkingview.com) API into XCom or a JSON file. Available on [PyPI](https://pypi.org/project/airflow-provider-coworkingview/).
 
@@ -175,7 +175,7 @@ Apache Airflow releases the [Official Apache Airflow Community Chart](https://ai
 
 [airflow-parse-bench](https://github.com/AlvaroCavalcante/airflow-parse-bench) - A Python tool (CLI) to measure and compare the parse time of your DAGs in your local machine.
 
-[Astro CLI](https://docs.astronomer.io/astro/cli/overview) - The Astro CLI is the easiest way to get a local Airflow server for prototyping and development.
+[Astro CLI](https://www.astronomer.io/docs/astro/cli/overview) - The Astro CLI is the easiest way to get a local Airflow server for prototyping and development.
 
 [CWL-Airflow](https://github.com/Barski-lab/cwl-airflow) - Python package to extend Apache-Airflow 1.10.11 functionality with CWL v1.2 support.
 
@@ -185,9 +185,9 @@ Apache Airflow releases the [Official Apache Airflow Community Chart](https://ai
 
 [data-dag](https://github.com/rearc-data/data-dag) - A library for building factories to dynamically generate DAGs from data (such as YAML files)
 
-[DataHub](https://datahub.com/) - A metadata platform for the modern data stack. It can automatically [collect lineage and other metadata](https://datahub.com/docs/metadata-ingestion#lineage-with-airflow) from Airflow.
+[DataHub](https://datahub.com/) - A metadata platform for the modern data stack. It can automatically [collect lineage and other metadata](https://docs.datahub.com/docs/lineage/airflow) from Airflow.
 
-[dbt (data build tool)](https://docs.getdbt.com/) - Data transformation tool, [dbt jobs can be scheduled using Airflow](https://docs.getdbt.com/docs/running-a-dbt-project/running-dbt-in-production/#using-airflow).
+[dbt (data build tool)](https://docs.getdbt.com/) - Data transformation tool, [dbt jobs can be scheduled using Airflow](https://docs.getdbt.com/docs/deploy/deployment-tools).
 
 [Domino](https://github.com/Tauffer-Consulting/domino) - Domino is an open source Graphical User Interface platform for creating data and Machine Learning workflows (DAGs) with no-code, visually intuitive drag-and-drop actions. It is also a standard for publishing and sharing your Python code so it can be automatically used by anyone, directly in the GUI.
 
@@ -195,7 +195,7 @@ Apache Airflow releases the [Official Apache Airflow Community Chart](https://ai
 
 [Flowrs](https://github.com/jvanbuel/flowrs) - Flowrs is a TUI application for Apache Airflow that allows you to monitor, inspect and trigger Airflow DAGs from the comforts of your terminal.
 
-[gusty](https://github.com/chriscardillo/gusty) - Create a DAG using any number of YAML, Python, Jupyter Notebook, or R Markdown files that represent individual tasks in the DAG. gusty also configures dependencies, DAGs, and TaskGroups, features support for your local operators, and more. A fully containerized demo is available [here](https://github.com/chriscardillo/gusty-demo).
+[gusty](https://github.com/pipeline-tools/gusty) - Create a DAG using any number of YAML, Python, Jupyter Notebook, or R Markdown files that represent individual tasks in the DAG. gusty also configures dependencies, DAGs, and TaskGroups, features support for your local operators, and more. A fully containerized demo is available [here](https://github.com/pipeline-tools/gusty-demo).
 
 [Heimdall](https://github.com/patterninc/heimdall) - A lightweight, pluggable data orchestration and job execution platform (inspired by [Netflix Genie](https://github.com/Netflix/genie)) that abstracts data infrastructure behind a secure, consistent API. Airflow DAGs can submit and monitor jobs across engines like Spark, Snowflake, Trino, Clickhouse, Starrocks, and more without embedding credentials or infrastructure logic in the pipeline.
 
