@@ -251,6 +251,8 @@ Apache Airflow releases the [Official Apache Airflow Community Chart](https://ai
 
 ## Airflow Provider System Test Dashboards
 
+[Hugging Face provider package health dashboard](https://apache-airflow-huggingface.github.io/hf-airflow-system-tests/) - Dashboard listing all system tests within the Hugging Face provider package listing the provider's system tests and their current health status.
+
 [Amazon provider package health dashboard](https://aws-mwaa.github.io/open-source/system-tests/dashboard.html) - Dashboard listing all system tests within the Amazon provider package and their current health status: last execution status (succeeded/failed, average duration, ...).
 
 [Google provider package health dashboard](https://storage.googleapis.com/providers-dashboard-html/dashboard.html) - Dashboard listing all system tests within the Google provider package and their current health status
