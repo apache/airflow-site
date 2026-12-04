@@ -204,9 +204,9 @@ function prepare_theme {
     # Copy external JS/CSS/fonts for Sphinx docs to _gen directory (excluding profiles)
     EXTERNAL_SRC="${MY_DIR}/landing-pages/site/static/external"
     mkdir -p "${THEME_GEN}/external"
-    cp -r "${EXTERNAL_SRC}/js" "${THEME_GEN}/external/"
-    cp -r "${EXTERNAL_SRC}/css" "${THEME_GEN}/external/"
-    cp -r "${EXTERNAL_SRC}/fonts" "${THEME_GEN}/external/"
+    cp -R "${EXTERNAL_SRC}/js" "${THEME_GEN}/external/"
+    cp -R "${EXTERNAL_SRC}/css" "${THEME_GEN}/external/"
+    cp -R "${EXTERNAL_SRC}/fonts" "${THEME_GEN}/external/"
 
     echo "Successful copied required files"
 }
