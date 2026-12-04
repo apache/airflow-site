@@ -9,6 +9,12 @@ menu:
 
 ---
 
+# December 1, 2026
+
+Airflow PMC welcomes a new Airflow Committer:
+
+* **Aaron Chen** ([@aaron-y-chen](https://github.com/aaron-y-chen))
+
 # November 06, 2026
 
 We've just released Apache Airflow 3.4.0 🎉
