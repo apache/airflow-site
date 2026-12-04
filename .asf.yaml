@@ -17,6 +17,10 @@
 
 # https://cwiki.apache.org/confluence/display/INFRA/.asf.yaml+features+for+git+repositories
 
+meta:
+  environments:
+    - github_rulesets
+
 github:
   description: "Apache Airflow Website"
   homepage: https://airflow.apache.org/
@@ -41,6 +45,34 @@ github:
       required_status_checks:
         strict: true
       required_linear_history: true
+
+  rulesets:
+    # The "build" CI job must pass before a PR merges, so auto-merge waits for it.
+    # Kept in a ruleset rather than under protected_branches so committers can
+    # still override it (e.g. to merge a fix when CI itself is broken).
+    # Raw syntax because the convenience syntax can only name teams as bypass
+    # actors, and GitHub refuses secret teams such as `airflow-committers`.
+    # Same pattern as apache/airflow's "Require CI on main" ruleset.
+    - name: "Require build check"
+      target: branch
+      enforcement: active
+      conditions:
+        ref_name:
+          include:
+            - "refs/heads/main"
+          exclude: []
+      bypass_actors:
+        # Repository role 4 is Write, which committers hold.
+        - actor_id: 4
+          actor_type: RepositoryRole
+          bypass_mode: always
+      rules:
+        - type: required_status_checks
+          parameters:
+            # Up-to-date with main is already required by protected_branches.
+            strict_required_status_checks_policy: false
+            required_status_checks:
+              - context: "build"
 
 publish:
   whoami: publish
