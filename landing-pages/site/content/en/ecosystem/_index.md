@@ -29,7 +29,7 @@ If you would you like to be included on this page, please reach out to the [Apac
 
 [Apache Airflow: Hands-On Course](https://prepare.sh/course/apache-airflow) by Prepare.sh - Build real DAGs, operators, scheduling and task data passing in hands-on tutorials running on a real Airflow environment (free lessons; hands-on tutorials on the paid plan)
 
-[Data Pipelines with Apache Airflow](https://www.manning.com/books/data-pipelines-with-apache-airflow) and [Second Edition](https://www.manning.com/books/data-pipelines-with-apache-airflow-second-edition) Apache Airflow Books on Amazon
+[Data Pipelines with Apache Airflow, Second Edition](https://www.manning.com/books/data-pipelines-with-apache-airflow-second-edition) - Book from Manning, revised for Airflow 3.
 
 &nbsp;
 
@@ -58,8 +58,6 @@ If you would you like to be included on this page, please reach out to the [Apac
 &nbsp;
 
 ## Other deployments methods
-
-[Self-Managed Airflow via CNDI](https://github.com/polyseam/cndi) - Toolkit for deploying Airflow Kubernetes clusters, with support for AWS, GCP, Azure, VMWare, Bare-Metal, and even multi/hybrid cloud support.
 
 [Amazon MWAA Terraform Module](https://github.com/aws-ia/terraform-aws-mwaa) allows you to deploy Amazon Managed Workflows for Apache Airflow using the official Terraform module.
 
@@ -159,7 +157,7 @@ Apache Airflow releases the [Official Apache Airflow Community Chart](https://ai
 
 [Flowrs](https://github.com/jvanbuel/flowrs) - Flowrs is a TUI application for Apache Airflow that allows you to monitor, inspect and trigger Airflow DAGs from the comforts of your terminal.
 
-[gusty](https://github.com/pipeline-tools/gusty) - Create a DAG using any number of YAML, Python, Jupyter Notebook, or R Markdown files that represent individual tasks in the DAG. gusty also configures dependencies, DAGs, and TaskGroups, features support for your local operators, and more. A fully containerized demo is available [here](https://github.com/pipeline-tools/gusty-demo).
+[gusty](https://github.com/pipeline-tools/gusty) - Create a DAG using any number of YAML, Python, Jupyter Notebook, or R Markdown files that represent individual tasks in the DAG. gusty also configures dependencies, DAGs, and TaskGroups, features support for your local operators, and more.
 
 [Heimdall](https://github.com/patterninc/heimdall) - A lightweight, pluggable data orchestration and job execution platform (inspired by [Netflix Genie](https://github.com/Netflix/genie)) that abstracts data infrastructure behind a secure, consistent API. Airflow DAGs can submit and monitor jobs across engines like Spark, Snowflake, Trino, Clickhouse, Starrocks, and more without embedding credentials or infrastructure logic in the pipeline.
 
@@ -169,7 +167,7 @@ Apache Airflow releases the [Official Apache Airflow Community Chart](https://ai
 
 [Nexla](https://www.nexla.com/) - Build, transform, and manage data flows to and from databases, APIs, streams, SaaS services, events, and even emails. Use Nexla's Airflow Operator to trigger flows to start in other Operators when your Nexla flow finishes running.
 
-[Oozie to Airflow](https://github.com/GoogleCloudPlatform/oozie-to-airflow) - A tool to easily convert between [Apache Oozie](http://oozie.apache.org/) workflows and Apache Airflow workflows.
+[Oozie to Airflow](https://github.com/GoogleCloudPlatform/oozie-to-airflow) - A tool to easily convert between [Apache Oozie](https://attic.apache.org/projects/oozie.html) workflows and Apache Airflow workflows.
 
 [OpenLineage](https://openlineage.io) - An open standard for the collection of data lineage, which can be used to trace the path of datasets as they traverse multiple systems including Apache Airflow.
 
@@ -220,7 +218,5 @@ Apache Airflow releases the [Official Apache Airflow Community Chart](https://ai
 [Amazon provider package health dashboard](https://aws-mwaa.github.io/open-source/system-tests/dashboard.html) - Dashboard listing all system tests within the Amazon provider package and their current health status: last execution status (succeeded/failed, average duration, ...).
 
 [Google provider package health dashboard](https://storage.googleapis.com/providers-dashboard-html/dashboard.html) - Dashboard listing all system tests within the Google provider package and their current health status
-
-[LLM Providers health dashboard](https://astronomer.github.io/llm-dags-dashboard) - Dashboard listing all system tests within the LLM provider packages and their current health status: execution status for last 7 runs(succeeded/failed, Execution date).
 
 [Teradata Provider health dashboard](https://teradata.github.io/airflow/) - Dashboard listing status of system tests for Teradata Provider and their current health status for last runs.
