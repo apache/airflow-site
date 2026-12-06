@@ -119,6 +119,8 @@ If you would you like to be included on this page, please reach out to the [Apac
 
 &nbsp;
 
+[Airflow Giky API Media Review Provider](https://github.com/shisan12323/giky-api-airflow-media-review) - Provides a Hook and a rescheduling Sensor for existing [Giky API](https://gikyapi.com/) image and video tasks. Passes the task ID, state, and review decision through XCom. Supports Airflow 3.4.
+
 ## Third Party Airflow Helm Charts
 
 Apache Airflow releases the [Official Apache Airflow Community Chart](https://airflow.apache.org/docs/helm-chart/stable/index.html) as of early 2021 but historically there were few other popular charts
