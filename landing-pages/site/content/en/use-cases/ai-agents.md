@@ -1,0 +1,38 @@
+---
+title: "AI Agents"
+linkTitle: "AI Agents"
+usecasedescription:
+    text: "Agents built in the SDK you choose can use the Airflow connections your organization already governs."
+logo: "ai-agents.png"
+blocktype: use-case
+---
+
+<div style="display: flex; justify-content: center; align-items: center;">
+
+# Use Airflow for AI Agents
+
+</div>
+
+Developers build agents with an agent SDK such as the OpenAI Agents SDK, the Claude Agent SDK, Google's Agent Development Kit, or Pydantic AI. The SDK owns the agent loop. To be useful in an enterprise, an agent also has to read from systems such as a data warehouse, a storage bucket, or Salesforce, and sometimes update them. Airflow already holds the connections to those systems, and your organization already governs them. The [Common AI provider](https://airflow.apache.org/docs/apache-airflow-providers-common-ai/stable/index.html) lets an agent use those connections to read data and make explicitly permitted updates.
+
+You keep building the agent in the SDK you chose, or bring one you already built. Common AI gives it tools backed by Airflow connections, and the agent gets only the tools and actions it is allowed to use. Airflow runs the agent as a task with retries, approvals, and logs, and adds orchestration and recovery as the work grows. The OpenAI Agents SDK's own guide lists Airflow as a way to [run agents durably](https://openai.github.io/openai-agents-python/running_agents/#apache-airflow).
+
+</br>
+
+## Why use Airflow for AI agents?
+
+- **Connections your organization already governs**: An agent's tools log in through Airflow connections, so the model never sees the credentials, and you reuse access your organization has already set up and reviewed.
+- **Only the actions you allow**: You choose what each tool can reach. A SQL tool can be limited to named tables and read-only queries, a storage tool to one prefix of a bucket, and a hook tool to the methods you list, for example selected methods of the Salesforce hook.
+- **A person approves changes**: Mark a tool as needing approval, and on Airflow 3.4 and later the task pauses in Required Actions until someone approves the call.
+- **Recovery without repeated work**: Multi-step work resumes from completed progress, instead of restarting. When a task is retried, model and tool calls that already finished are replayed from a journal, so finished updates aren't made again and finished model calls aren't paid for again.
+
+</br>
+
+## Airflow features for AI agents
+
+- [**Connections**](https://airflow.apache.org/docs/apache-airflow/stable/authoring-and-scheduling/connections.html): Credentials for databases, object storage, and business applications, managed in one place and available to agents through Common AI [toolsets](https://airflow.apache.org/docs/apache-airflow-providers-common-ai/stable/toolsets/index.html).
+- [**Human-in-the-Loop**](https://airflow.apache.org/docs/apache-airflow/stable/tutorial/hitl.html): Required Actions let a person approve or reject what an agent wants to do before it happens.
+- [**Durable execution**](https://airflow.apache.org/docs/apache-airflow-providers-common-ai/stable/durable_execution.html): Retries pick up where an agent run stopped. On Airflow 3.3 and later this needs no configuration. Earlier versions keep the journal in object storage.
+- **Scheduling and orchestration**: Run an agent on a schedule, when new data arrives, or as one step in a larger pipeline. Its traces are recorded as the task's OpenTelemetry spans.
+
+Support for these features differs by SDK. The [agent frameworks guide](https://airflow.apache.org/docs/apache-airflow-providers-common-ai/stable/frameworks/index.html) says what each one covers, and [securing agent tools](https://airflow.apache.org/docs/apache-airflow-providers-common-ai/stable/agent_security.html) explains how to limit what an agent can reach.
