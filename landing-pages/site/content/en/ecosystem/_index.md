@@ -117,6 +117,8 @@ If you would you like to be included on this page, please reach out to the [Apac
 
 [gridpin-orchestrators](https://pypi.org/project/gridpin-orchestrators/) - Geocode a column of addresses inside a DAG without a network call: an offline geocoder that reads one file per country.
 
+[Airflow FoxAPIs Provider](https://github.com/OsakaSaul/airflow-provider-foxapis) - Provides a Hook and an Operator to read new private raise filings (SEC Form D) and US layoff records from the [FoxAPIs](https://foxapis.com) API in a DAG; each row links to its source.
+
 &nbsp;
 
 [Airflow Giky API Media Review Provider](https://github.com/shisan12323/giky-api-airflow-media-review) - Provides a Hook and a rescheduling Sensor for existing [Giky API](https://gikyapi.com/) image and video tasks. Passes the task ID, state, and review decision through XCom. Supports Airflow 3.4.
