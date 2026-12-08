@@ -102,6 +102,8 @@ Providers packages include integrations with third party projects. They are vers
 
   <li><a href="/docs/apache-airflow-providers-apache-pinot/stable/index.html"><code>Apache Pinot</code></a></li>
 
+  <li><a href="/docs/apache-airflow-providers-apache-polaris/stable/index.html"><code>Apache Polaris</code></a></li>
+
   <li><a href="/docs/apache-airflow-providers-apache-spark/stable/index.html"><code>Apache Spark</code></a></li>
 
   <li><a href="/docs/apache-airflow-providers-apache-tinkerpop/stable/index.html"><code>Apache Tinkerpop</code></a></li>
