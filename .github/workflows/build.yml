@@ -22,14 +22,19 @@ on:
     branches: ['main', 'staging']
   pull_request:
   workflow_dispatch:
+# Read-only by default: the build runs third-party code (npm, Hugo, prek, uv, pip).
+# Only the publish job below can write to the repository.
 permissions:
-  contents: write
+  contents: read
 concurrency:
   group: build-${{ github.ref }}
   cancel-in-progress: true
 jobs:
   build:
     runs-on: ["ubuntu-22.04"]
+    outputs:
+      theme_changed: ${{ steps.check-theme.outputs.theme_changed }}
+      theme_version: ${{ steps.check-theme.outputs.theme_version }}
     env:
       PROD_PUBLISH_REQUIRED: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main' || 'false' }}
       STAGING_PUBLISH_REQUIRED: ${{ (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/staging' || 'false' }}
@@ -48,14 +53,6 @@ jobs:
           sudo rm -rf /opt/ghc
           sudo rm -rf "/usr/local/share/boost"
           sudo rm -rf "$AGENT_TOOLSDIRECTORY"
-      - name: 🟢 Install stuff we need
-        run: |
-          type -p curl >/dev/null || (sudo apt update && sudo apt install curl -y)
-          curl -fsSL https://cli.github.com/packages/githubcli-archive-keyring.gpg | sudo dd of=/usr/share/keyrings/githubcli-archive-keyring.gpg \
-          && sudo chmod go+r /usr/share/keyrings/githubcli-archive-keyring.gpg \
-          && echo "deb [arch=$(dpkg --print-architecture) signed-by=/usr/share/keyrings/githubcli-archive-keyring.gpg] https://cli.github.com/packages stable main" | sudo tee /etc/apt/sources.list.d/github-cli.list > /dev/null \
-          && sudo apt update \
-          && sudo apt install gh -y
       - name: 🗂 Checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
         with:
@@ -115,8 +112,10 @@ jobs:
         run: |
           /mnt/airflow-site/site.sh install-node-deps
       - name: 🐍 Install uv
-        run: |
-          curl -LsSf https://astral.sh/uv/install.sh | sh
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951  # v10.4.2
+        with:
+          # No shared cache: the build output is published.
+          enable-cache: false
       - name: Ensure cache directory exists and adjust permissions
         run: |
           mkdir -p /mnt/airflow-site/.cache/prek
@@ -132,8 +131,7 @@ jobs:
           fetch-depth: 1
           path: dist
           set-safe-directory: 'true'
-          # We will push to the publish branch
-          persist-credentials: true
+          persist-credentials: false
       - name: 📦 Save previous sphinx_airflow_theme packages from publish branch
         run: |
           if [ -d dist/sphinx-airflow-theme ]; then
@@ -193,6 +191,7 @@ jobs:
           if [ -f dist/sphinx-airflow-theme/LATEST_VERSION.txt ]; then
             PUBLISHED_VERSION=$(cat dist/sphinx-airflow-theme/LATEST_VERSION.txt | tr -d '[:space:]')
           fi
+          echo "theme_version=${NEW_VERSION}" >> "${GITHUB_OUTPUT}"
           if [ "${NEW_VERSION}" != "${PUBLISHED_VERSION}" ]; then
             echo "theme_changed=true" >> "${GITHUB_OUTPUT}"
             echo "sphinx_airflow_theme version changed: ${PUBLISHED_VERSION} -> ${NEW_VERSION}"
@@ -218,26 +217,18 @@ jobs:
           PMC_COMMITTERS_FILES: landing-pages/site/data/committers.json,landing-pages/site/data/pmc.json
         run: |
           uv run ./.github/scripts/refresh_pmc_committer_images.py
-      - name: 🚀 Add commit to ${{ env.PUBLISH_BRANCH }} branch and deploy it
+      - name: 🚀 Upload site for the publish job
         if: env.PROD_PUBLISH_REQUIRED != 'false' || env.STAGING_PUBLISH_REQUIRED != 'false'
-        working-directory: dist
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          set -x
-          echo "Running git config"
-          git config user.name "GitHub Actions"
-          git config user.email "actions@users.noreply.github.com"
-          # actions/checkout@v6 stores credentials via includeIf gitdir conditions that
-          # break when the repo is symlinked to /mnt. Set the token explicitly.
-          git remote set-url origin "https://x-access-token:${GITHUB_TOKEN}@github.com/${{ github.repository }}.git"
-          echo "Running git add"
-          git add .
-          git diff HEAD
-          echo "Running git commit"
-          git commit --no-edit -m "Docs updated via ${GITHUB_REF}:${{ github.sha }}" --allow-empty
-          echo "Running git push to ${PUBLISH_BRANCH} branch"
-          git push origin ${PUBLISH_BRANCH}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
+        with:
+          name: site-to-publish
+          path: |
+            dist
+            !dist/.git/**
+          # Keep .htaccess and .asf.yaml.
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
       - name: 🚀 Upload sphinx_airflow_theme package as artifact
         if: steps.check-theme.outputs.theme_changed == 'true'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7.0.2
@@ -284,13 +275,63 @@ jobs:
           name: airflow-docs-with-theme
           path: './airflow/generated/_build/docs'
           retention-days: 14
-      - name: 🚀 Create releases on GitHub
-        working-directory: sphinx_airflow_theme
+  publish:
+    needs: build
+    if: >-
+      (github.event_name == 'push' || github.event_name == 'workflow_dispatch') &&
+      (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/staging')
+    runs-on: ["ubuntu-22.04"]
+    permissions:
+      # Push the built site to the publish branch and create theme releases.
+      contents: write
+    env:
+      PUBLISH_BRANCH: ${{ github.ref == 'refs/heads/main' && 'publish' || 'staging-publish' }}
+    steps:
+      - name: 🗂 Checkout ${{ env.PUBLISH_BRANCH }} branch with minimum depth
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          ref: ${{ env.PUBLISH_BRANCH }}
+          fetch-depth: 1
+          path: publish
+          persist-credentials: false
+      - name: 📥 Download the built site
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          name: site-to-publish
+          path: site
+      - name: 🔄 Replace ${{ env.PUBLISH_BRANCH }} content with the built site
+        run: |
+          # Refuse to publish an incomplete or wrongly rooted site.
+          for f in index.html .htaccess .asf.yaml docs/index.html; do
+            test -f "site/${f}" || { echo "site/${f} is missing"; exit 1; }
+          done
+          find publish -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          cp -a site/. publish/
+      - name: 🚀 Add commit to ${{ env.PUBLISH_BRANCH }} branch and deploy it
+        working-directory: publish
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_COMMIT: ${{ github.sha }}
-          GITHUB_REF: ${{ github.ref }}
-        if: steps.check-theme.outputs.theme_changed == 'true' && (env.PROD_PUBLISH_REQUIRED != 'false' || env.STAGING_PUBLISH_REQUIRED != 'false')
+        run: |
+          set -x
+          git config user.name "GitHub Actions"
+          git config user.email "actions@users.noreply.github.com"
+          # Artifacts do not keep file modes; do not commit mode-only changes.
+          git config core.fileMode false
+          git add -A
+          git diff --cached --stat HEAD
+          git commit --no-edit -m "Docs updated via ${GITHUB_REF}:${GITHUB_SHA}" --allow-empty
+          git push "https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:${PUBLISH_BRANCH}"
+      - name: 📥 Download sphinx_airflow_theme package
+        if: needs.build.outputs.theme_changed == 'true'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8.0.2
+        with:
+          name: airflow-sphinx-theme
+          path: theme-dist
+      - name: 🚀 Create releases on GitHub
+        if: needs.build.outputs.theme_changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          VERSION: ${{ needs.build.outputs.theme_version }}
         run: |
           set -x
           if [[ "${GITHUB_REF}" == "refs/heads/main" ]]; then
@@ -298,14 +339,13 @@ jobs:
           else
             SUFFIX="-staging"
           fi
-          gh auth status
-          VERSION="$(cd sphinx_airflow_theme; uv run python -c 'import sphinx_airflow_theme; print(sphinx_airflow_theme.__version__)')"
           TITLE=$(date "+%Y-%m-%d %H:%M:%S")
-          NOTES="Commit: ${GITHUB_COMMIT}
+          NOTES="Commit: ${GITHUB_SHA}
           Source: ${GITHUB_REF}"
 
-          gh release delete "${VERSION}${SUFFIX}" -y || true
+          gh release delete "${VERSION}${SUFFIX}" --repo "${GITHUB_REPOSITORY}" -y || true
           gh release create "${VERSION}${SUFFIX}" \
+            --repo "${GITHUB_REPOSITORY}" \
             --title "${TITLE}" \
             --notes "${NOTES}" \
-            ./dist/*
+            ./theme-dist/*
