@@ -93,29 +93,10 @@ github:
             require_last_push_approval: true
             require_code_owner_review: false
             required_review_thread_resolution: false
-    # The websites are served from these branches. Only the "publish" job of
-    # the "Build docs" workflow updates them, so nobody can change the live
-    # site without going through a reviewed change on main (or on staging).
-    - name: "Protect website publish branches"
-      target: branch
-      enforcement: active
-      conditions:
-        ref_name:
-          include:
-            - "refs/heads/publish"
-            - "refs/heads/staging-publish"
-          exclude: []
-      bypass_actors:
-        # App 15368 is GitHub Actions: pushes made with GITHUB_TOKEN.
-        - actor_id: 15368
-          actor_type: Integration
-          bypass_mode: always
-      rules:
-        - type: update
-          parameters:
-            update_allows_fetch_and_merge: false
-        - type: deletion
-        - type: non_fast_forward
+    # No ruleset guards the publish and staging-publish branches yet: GitHub
+    # refuses the GitHub Actions app as a bypass actor, because it is not
+    # installed in the apache organization. Restricting those branches needs
+    # the publish job to push with a deploy key, which the ruleset can allow.
 
 publish:
   whoami: publish
