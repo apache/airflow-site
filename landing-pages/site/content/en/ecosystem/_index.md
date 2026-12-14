@@ -127,6 +127,8 @@ If you would you like to be included on this page, please reach out to the [Apac
 
 [Airflow Paymos Provider](https://github.com/Paymos-labs/airflow-provider-paymos) - Provides a Hook (`PaymosHook`), Operators (`PaymosCreateInvoiceOperator`, `PaymosGetInvoiceOperator`, `PaymosCancelInvoiceOperator`, `PaymosCreateRefundOperator`, `PaymosGetBalancesOperator`, `PaymosCreateWithdrawalOperator`), and a Sensor (`PaymosInvoiceStatusSensor`) for the [Paymos](https://paymos.io) custodial crypto payment processor: create and track stablecoin (USDT, USDC, USD1, DAI) and tokenized gold (XAUT) invoices, monitor settlement status, inspect balances, and dispatch withdrawals from a DAG. Supports Airflow 2.9+ and 3.x. Available on [PyPI](https://pypi.org/project/airflow-provider-paymos/).
 
+[Airflow Tensorust Provider](https://github.com/Mattbusel/tensorust-py) - Provides a Hook (`TensorustHook`), a `tensorust` connection type and Operators (`TensorustScreenOperator`, `TensorustLLMPriceOperator`) to screen vendor and customer lists against US restricted-party lists (DoD 1260H, Section 889, FCC Covered List, UFLPA, BIOSECURE, OFAC SDN and Consolidated) with an optional fail-on-hit gate, and to read current LLM API prices from [Tensorust](https://tensorust.com). Supports Airflow 2.9+ and 3.x. Available on [PyPI](https://pypi.org/project/tensorust/) as `tensorust[airflow]`.
+
 ## Third Party Airflow Helm Charts
 
 Apache Airflow releases the [Official Apache Airflow Community Chart](https://airflow.apache.org/docs/helm-chart/stable/index.html) as of early 2021 but historically there were few other popular charts
