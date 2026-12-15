@@ -55,6 +55,8 @@ If you would you like to be included on this page, please reach out to the [Apac
 
 [DharmOps Apache Airflow Consulting](https://www.dharmops.com/services/data-platform-engineering/apache-airflow-consulting) - Airflow consulting and support - Airflow 2 to 3 upgrades, MWAA and Cloud Composer migration, DAG and scheduler performance, ongoing support
 
+[DataFortress.cloud Data Platform & Airflow Consulting](https://datafortress.cloud/services/kubernetes-consulting/) - Data engineering consultancy: Airflow and Prefect orchestration on Kubernetes (EKS/AKS/GKE, OpenShift), Trino/S3 lakehouse warehouses, GitOps deployments and Airflow pipeline reviews
+
 &nbsp;
 
 ## Other deployments methods
