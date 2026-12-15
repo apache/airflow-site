@@ -1,0 +1,33 @@
+{{/*
+ Licensed to the Apache Software Foundation (ASF) under one
+ or more contributor license agreements.  See the NOTICE file
+ distributed with this work for additional information
+ regarding copyright ownership.  The ASF licenses this file
+ to you under the Apache License, Version 2.0 (the
+ "License"); you may not use this file except in compliance
+ with the License.  You may obtain a copy of the License at
+
+   http://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing,
+ software distributed under the License is distributed on an
+ "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ KIND, either express or implied.  See the License for the
+ specific language governing permissions and limitations
+ under the License.
+*/}}
+{{- /*
+  One versions[] item of a record's affected[] entry as plain text, such as
+  "from 3.0.0 before 3.4.1". Returns a string: callers still escape it.
+*/ -}}
+{{- $v := . -}}
+{{- $from := string ($v.version | default "") -}}
+{{- $prefix := cond (and $from (ne $from "0") (ne $from "*")) (printf "from %s " $from) "" -}}
+{{- $text := $from -}}
+{{- if $v.lessThan -}}
+  {{- $text = printf "%sbefore %s" $prefix $v.lessThan -}}
+{{- else if $v.lessThanOrEqual -}}
+  {{- $text = printf "%sthrough %s" $prefix $v.lessThanOrEqual -}}
+{{- end -}}
+{{- with $v.status }}{{ if ne . "affected" }}{{ $text = printf "%s (%s)" $text . }}{{ end }}{{ end -}}
+{{- return $text -}}
