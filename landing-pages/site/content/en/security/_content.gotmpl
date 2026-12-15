@@ -23,7 +23,9 @@
     - /security/cve-yyyy-nnnnn/  one page per CVE;
     - /security/<product>/       one listing per product that has CVEs
                                  (products are defined in data/security/products.yaml).
-  Adding a record file is all it takes to publish a new CVE page.
+  Adding a record file is all it takes to publish a new CVE page. The file
+  must be the record as cve.org serves it: a published record without
+  cveMetadata.datePublished (as a CNA tool export has) fails the build.
 */ -}}
 {{- $present := dict -}}
 {{- range $file, $rec := hugo.Data.security.cves -}}
@@ -33,6 +35,9 @@
   {{- end -}}
   {{- if ne $r.state "PUBLISHED" -}}
     {{- warnf "data/security/cves/%s.json is in state %s and is not published" $file $r.state -}}
+  {{- else if not $rec.cveMetadata.datePublished -}}
+    {{- /* Without it the page is dated 0001-01-01 and sorts last in every listing. */ -}}
+    {{- errorf "data/security/cves/%s.json has no cveMetadata.datePublished: add the record as cve.org serves it, not a CNA tool export" $file -}}
   {{- else -}}
     {{- /* Affected ranges per listing/package, used by the version filter. */ -}}
     {{- $affected := slice -}}
