@@ -17,13 +17,22 @@
  under the License.
 */ -}}
 {{- /*
-  /security/<product>/index.xml: the CVEs of one product listing. Only the
-  product pages have an RSS output (set in content/en/security/_content.gotmpl).
+  The feed of one listing page: /security/<product>/index.xml or
+  /security/providers/<name>/index.xml. Only listing pages have an RSS
+  output (set in content/en/security/_content.gotmpl).
 */ -}}
-{{- $key := .Params.product_key -}}
+{{- $cves := where (site.GetPage "/security").RegularPages "Params.cve_id" "!=" nil -}}
+{{- $name := "" -}}
+{{- if .Params.product_key -}}
+  {{- $cves = where $cves "Params.security_products" "intersect" (slice .Params.product_key) -}}
+  {{- $name = .Params.product_title -}}
+{{- else -}}
+  {{- $cves = where $cves "Params.security_packages" "intersect" (slice .Params.provider_package) -}}
+  {{- $name = printf "the %s provider package" .Params.provider_package -}}
+{{- end -}}
 {{- partial "security/feed.html" (dict
   "page" .
-  "cves" (where (where .Parent.RegularPages "Params.cve_id" "!=" nil) "Params.security_products" "intersect" (slice $key))
-  "title" (printf "%s security advisories" .Params.product_title)
-  "description" (printf "CVEs published by the Apache Airflow PMC that affect %s, newest first." .Params.product_title)
+  "cves" $cves
+  "title" .Title
+  "description" (printf "CVEs published by the Apache Airflow PMC that affect %s, newest first." $name)
 ) -}}
