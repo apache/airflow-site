@@ -218,6 +218,8 @@ Apache Airflow releases the [Official Apache Airflow Community Chart](https://ai
 
 [Airflow Schedule Heatmap](https://github.com/rahrajlat/airflow-schedule-heatmap) - An Airflow plugin that visualizes DAG schedules as a heatmap to reveal scheduler load patterns and help distribute pipelines more evenly.
 
+[Architecture diagram of "Running Airflow in Docker"](https://app.iceshore.ai/en/design/d99356af53bcf424a53.86536934/) - Interactive diagram of the services in the docker-compose.yaml from the "Running Airflow in Docker" guide (API server, scheduler, Dag processor, Celery worker, triggerer, PostgreSQL and Redis) and the calls between them for each use case. Made with IceShore.
+
 
 &nbsp;
 
