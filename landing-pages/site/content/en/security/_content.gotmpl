@@ -22,7 +22,9 @@
   cve.org serves it):
     - /security/cve-yyyy-nnnnn/  one page per CVE;
     - /security/<product>/       one listing per product that has CVEs
-                                 (products are defined in data/security/products.yaml).
+                                 (products are defined in data/security/products.yaml),
+                                 with its feed at /security/<product>/index.xml;
+    - /security/providers/<name>/ one listing and feed per provider package that has CVEs.
   Adding a record file is all it takes to publish a new CVE page. The file
   must be the record as cve.org serves it: a published record without
   cveMetadata.datePublished (as a CNA tool export has) fails the build.
@@ -65,6 +67,21 @@
       "content" (dict "mediaType" "text/markdown" "value" "")
     ) -}}
     {{- range $r.categories -}}{{- $present = merge $present (dict . true) -}}{{- end -}}
+    {{- range $r.packages -}}{{- $present = merge $present (dict (printf "package:%s" .) true) -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- range $key, $_ := $present -}}
+  {{- if hasPrefix $key "package:" -}}
+    {{- $pkg := strings.TrimPrefix "package:" $key -}}
+    {{- $.AddPage (dict
+      "kind" "page"
+      "path" (printf "providers/%s" (strings.TrimPrefix "apache-airflow-providers-" $pkg))
+      "title" (printf "%s security advisories" $pkg)
+      "outputs" (slice "html" "rss")
+      "params" (dict "provider_package" $pkg)
+      "description" (printf "Published CVEs affecting the %s provider package, newest first." $pkg)
+      "content" (dict "mediaType" "text/markdown" "value" "")
+    ) -}}
   {{- end -}}
 {{- end -}}
 {{- range $i, $p := hugo.Data.security.products.products -}}
@@ -73,6 +90,7 @@
       "kind" "page"
       "path" $p.key
       "title" (printf "%s security advisories" $p.title)
+      "outputs" (slice "html" "rss")
       "params" (dict
         "product_key" $p.key
         "product_title" $p.title

@@ -1,0 +1,92 @@
+{{/*
+ Licensed to the Apache Software Foundation (ASF) under one
+ or more contributor license agreements.  See the NOTICE file
+ distributed with this work for additional information
+ regarding copyright ownership.  The ASF licenses this file
+ to you under the Apache License, Version 2.0 (the
+ "License"); you may not use this file except in compliance
+ with the License.  You may obtain a copy of the License at
+
+   http://www.apache.org/licenses/LICENSE-2.0
+
+ Unless required by applicable law or agreed to in writing,
+ software distributed under the License is distributed on an
+ "AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY
+ KIND, either express or implied.  See the License for the
+ specific language governing permissions and limitations
+ under the License.
+*/}}
+{{- /*
+  An RSS 2.0 feed of CVE pages. Context: dict "page" <the listing page the
+  feed belongs to> "cves" <CVE pages> "title" "description".
+
+  CVEs published on the same day (UTC) are usually added together in one
+  pull request, so they share one item instead of flooding subscribers:
+  a day with a single CVE gets an item for that CVE, a day with several
+  gets one item listing all of them. The grouped item's guid includes a
+  hash of its CVE IDs, so a CVE added to an already published day shows
+  up as a new item rather than as a silent edit of the old one.
+  Links are absolute: feed readers do not resolve the site's relative URLs.
+*/ -}}
+{{- $base := site.Params.canonicalBaseURL | default "" -}}
+{{- $listing := printf "%s%s" $base .page.RelPermalink -}}
+{{- $cves := .cves -}}
+{{- $ranks := slice "critical" "important" "high" "moderate" "medium" "low" -}}
+{{ printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>{{ .title }}</title>
+    <link>{{ $listing }}</link>
+    <description>{{ .description }}</description>
+    <language>en</language>
+    {{- with $cves.ByLastmod.Reverse }}
+    <lastBuildDate>{{ (index . 0).Lastmod.UTC.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>
+    {{- end }}
+    <atom:link href="{{ $listing }}index.xml" rel="self" type="application/rss+xml"/>
+    {{- range $cves.GroupByDate "2006-01-02" }}
+    {{- $day := .Key -}}
+    {{- $pages := .Pages.ByDate.Reverse -}}
+    {{- $first := index $pages 0 -}}
+    <item>
+      {{- if eq (len $pages) 1 }}
+      {{- $sev := $first.Params.severity }}
+      <title>{{ with $sev }}[{{ title . }}] {{ end }}{{ $first.Title }}</title>
+      <link>{{ $base }}{{ $first.RelPermalink }}</link>
+      <guid isPermaLink="true">{{ $base }}{{ $first.RelPermalink }}</guid>
+      {{- else }}
+      {{- $counts := slice -}}
+      {{- $rated := 0 -}}
+      {{- range $ranks -}}
+        {{- $rank := . -}}
+        {{- $n := 0 -}}
+        {{- range $pages }}{{ if eq (lower (string (.Params.severity | default ""))) $rank }}{{ $n = add $n 1 }}{{ end }}{{ end -}}
+        {{- if $n }}{{ $counts = $counts | append (printf "%d %s" $n $rank) }}{{ $rated = add $rated $n }}{{ end -}}
+      {{- end -}}
+      {{- with sub (len $pages) $rated }}{{ $counts = $counts | append (printf "%d not rated" .) }}{{ end -}}
+      {{- $ids := slice -}}
+      {{- range $pages }}{{ $ids = $ids | append .Params.cve_id }}{{ end }}
+      <title>{{ len $pages }} security advisories published on {{ $first.Date.UTC.Format "January 2, 2006" }} ({{ delimit $counts ", " }})</title>
+      <link>{{ $listing }}</link>
+      <guid isPermaLink="false">{{ $listing }}#published-{{ $day }}-{{ substr (md5 (delimit (sort $ids) ",")) 0 8 }}</guid>
+      {{- end }}
+      <pubDate>{{ $first.Date.UTC.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
+      {{- $cats := slice -}}
+      {{- range $pages }}{{ $cats = $cats | append .Params.security_labels }}{{ with .Params.severity }}{{ $cats = $cats | append (printf "Severity: %s" (title .)) }}{{ end }}{{ end }}
+      {{- range uniq $cats }}
+      <category>{{ . }}</category>
+      {{- end }}
+      {{- $body := "" -}}
+      {{- if eq (len $pages) 1 -}}
+        {{- $body = partial "security/feed-cve.html" (dict "page" $first "base" $base "heading" false) -}}
+      {{- else -}}
+        {{- $parts := slice -}}
+        {{- range $pages -}}
+          {{- $parts = $parts | append (string (partial "security/feed-cve.html" (dict "page" . "base" $base "heading" true))) -}}
+        {{- end -}}
+        {{- $body = delimit $parts "\n<hr>\n" -}}
+      {{- end }}
+      <description>{{ string $body }}</description>
+    </item>
+    {{- end }}
+  </channel>
+</rss>
