@@ -106,10 +106,31 @@ github:
             require_last_push_approval: true
             require_code_owner_review: false
             required_review_thread_resolution: false
-    # No ruleset guards the publish and staging-publish branches yet: GitHub
-    # refuses the GitHub Actions app as a bypass actor, because it is not
-    # installed in the apache organization. Restricting those branches needs
-    # the publish job to push with a deploy key, which the ruleset can allow.
+    # The live website is served from "publish". Only the "publish" job of the
+    # "Build docs" workflow updates it, pushing with the deploy key kept in the
+    # publish-website environment, which only main can use. So nobody can change
+    # the live site without a reviewed change on main.
+    # staging-publish is not covered: staging runs push with GITHUB_TOKEN, and
+    # GitHub refuses the GitHub Actions app as a bypass actor, because it is
+    # not installed in the apache organization.
+    - name: "Protect the live website branch"
+      target: branch
+      enforcement: active
+      conditions:
+        ref_name:
+          include:
+            - "refs/heads/publish"
+          exclude: []
+      bypass_actors:
+        # Deploy keys of this repository. GitHub wants no actor_id for them.
+        - actor_type: DeployKey
+          bypass_mode: always
+      rules:
+        - type: update
+          parameters:
+            update_allows_fetch_and_merge: false
+        - type: deletion
+        - type: non_fast_forward
 
 publish:
   whoami: publish
