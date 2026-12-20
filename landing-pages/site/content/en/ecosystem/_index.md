@@ -67,6 +67,8 @@ If you would you like to be included on this page, please reach out to the [Apac
 
 ## Third Party Airflow Plugins and Providers
 
+[OpiCalc Airflow Provider](https://github.com/jjingofarouk/opicalc-api-examples/tree/main/airflow-provider) - Provides a hook and operators for OpiCalc API health checks and drug reference searches. Available on [PyPI](https://pypi.org/project/opicalc-airflow-provider/).
+
 [Airflow Registry](https://airflow.apache.org/registry/) - The discovery and distribution hub for Apache Airflow integrations created to aggregate and curate the best bits of the ecosystem.
 
 [Airflow Apache Mesos Provider](https://github.com/AVENTER-UG/airflow-provider-mesos/blob/master/README.md) - Airflow Apache Mesos Provider containing Scheduler to scale out with Apache Mesos.
