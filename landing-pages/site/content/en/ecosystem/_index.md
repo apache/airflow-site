@@ -131,6 +131,8 @@ If you would you like to be included on this page, please reach out to the [Apac
 
 [Airflow Proxmint Provider](https://github.com/proxmint/airflow-provider-proxmint) - Provides a Hook (`ProxmintHook`), an Operator (`ProxmintFetchOperator`) and a `proxmint` connection type to send a DAG's HTTP requests through [Proxmint](https://proxmint.com) residential, datacenter and mobile proxies, with country and city targeting and one exit IP per DAG run. Supports Airflow 2.10+ and 3.x. Available on [PyPI](https://pypi.org/project/airflow-provider-proxmint/).
 
+[Airflow UniRate Provider](https://github.com/UniRate-API/airflow-provider-unirate) - Provides a Hook (`UniRateHook`) with a `unirate` connection type, Operators (`UniRateGetRateOperator`, `UniRateConvertOperator`) and a Sensor (`UniRateRateChangeSensor`) to fetch current currency exchange rates, convert amounts inside a DAG, and wait for a rate to move past a threshold, using the [UniRate API](https://unirateapi.com). Supports Airflow 2.10+ and 3.x. Available on [PyPI](https://pypi.org/project/airflow-provider-unirate/).
+
 ## Third Party Airflow Helm Charts
 
 Apache Airflow releases the [Official Apache Airflow Community Chart](https://airflow.apache.org/docs/helm-chart/stable/index.html) as of early 2021 but historically there were few other popular charts
