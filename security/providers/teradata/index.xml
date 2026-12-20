@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>apache-airflow-providers-teradata security advisories</title>
+    <link>https://airflow.apache.org/security/providers/teradata/</link>
+    <description>CVEs published by the Apache Airflow PMC that affect the apache-airflow-providers-teradata provider package, newest first.</description>
+    <language>en</language>
+    <lastBuildDate>Tue, 29 Sep 2026 20:04:41 +0000</lastBuildDate>
+    <atom:link href="https://airflow.apache.org/security/providers/teradata/index.xml" rel="self" type="application/rss+xml"/><item>
+      <title>2 security advisories published on September 29, 2026 (1 moderate, 1 low)</title>
+      <link>https://airflow.apache.org/security/providers/teradata/</link>
+      <guid isPermaLink="false">https://airflow.apache.org/security/providers/teradata/#published-2026-09-29-4fd64f83</guid>
+      <pubDate>Tue, 29 Sep 2026 10:00:34 +0000</pubDate>
+      <category>apache-airflow-providers-teradata</category>
+      <category>Severity: Low</category>
+      <category>Severity: Moderate</category>
+      <description>
+&lt;h3&gt;&lt;a href=&#34;https://airflow.apache.org/security/cve-2026-86843/&#34;&gt;CVE-2026-86843: Apache Airflow Teradata provider: SQL injection via unvalidated Dag Params in the compute-cluster example Dag&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;
+&lt;strong&gt;Severity:&lt;/strong&gt; Low&lt;br&gt;
+&lt;strong&gt;Affects:&lt;/strong&gt; apache-airflow-providers-teradata&lt;br&gt;
+&lt;strong&gt;Weakness:&lt;/strong&gt; CWE-89: Improper Neutralization of Special Elements used in an SQL Command (&amp;#39;SQL Injection&amp;#39;)&lt;br&gt;
+&lt;strong&gt;Published:&lt;/strong&gt; September 29, 2026
+&lt;/p&gt;
+&lt;p&gt;The Apache Airflow Teradata provider&amp;#39;s compute-cluster example Dag declared every one of its Dag Params as unconstrained free text and templated them straight into the compute-cluster operators, which interpolate those values into Teradata DDL. A user who is permitted to trigger that Dag - a lower-trust role than the Dag author, and one that needs no Teradata credentials of its own - could therefore supply SQL fragments that execute under the connection the task runs as, and could additionally redirect the task at any other connection defined in the deployment, because the connection id was itself a free-text Param. Only deployments that run this example Dag, or a Dag copied from it, are affected; the provider&amp;#39;s operator code is unchanged. Users of apache-airflow-providers-teradata are recommended to upgrade to version 3.7.0 or later, whose example constrains the Params to validated identifiers and a closed value set and removes connection selection and free-form option strings from trigger-time input. Upgrading does not change a Dag already copied from the example; users who copied it should apply the same constraints to their copy.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Affected versions:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Apache Airflow Teradata provider (apache-airflow-providers-teradata): before 3.7.0&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;a href=&#34;https://airflow.apache.org/security/cve-2026-86843/&#34;&gt;Full advisory&lt;/a&gt; · &lt;a href=&#34;https://www.cve.org/CVERecord?id=CVE-2026-86843&#34;&gt;CVE-2026-86843 on cve.org&lt;/a&gt;&lt;/p&gt;
+
+&lt;hr&gt;
+
+&lt;h3&gt;&lt;a href=&#34;https://airflow.apache.org/security/cve-2026-81862/&#34;&gt;CVE-2026-81862: Apache Airflow Teradata provider: Teradata transfer operators embed cloud storage credentials in SQL text, task logs and Teradata query logs&lt;/a&gt;&lt;/h3&gt;
+&lt;p&gt;
+&lt;strong&gt;Severity:&lt;/strong&gt; Moderate&lt;br&gt;
+&lt;strong&gt;Affects:&lt;/strong&gt; apache-airflow-providers-teradata&lt;br&gt;
+&lt;strong&gt;Weakness:&lt;/strong&gt; CWE-532: Insertion of Sensitive Information into Log File&lt;br&gt;
+&lt;strong&gt;Published:&lt;/strong&gt; September 29, 2026
+&lt;/p&gt;
+&lt;p&gt;Apache Airflow&amp;#39;s Teradata provider embedded cloud storage credentials directly into SQL statements. `S3ToTeradataOperator` and `AzureBlobStorageToTeradataOperator` interpolate the source bucket&amp;#39;s credentials as plain string literals into the `CREATE MULTISET TABLE ... LOCATION` statement whenever the bucket is private and no `teradata_authorization_name` is configured — which is the default credential path for both operators. The statement is then logged and executed, so the credentials reach two places outside the operator&amp;#39;s control.&lt;/p&gt;
+&lt;p&gt;The two operators expose different credentials through different channels, and deployments should check both. `S3ToTeradataOperator` takes its values from `s3_hook.get_credentials()`, which under an instance profile or IRSA returns runtime AWS credentials that were never registered with Airflow&amp;#39;s secrets masker — and the STS session token is runtime-generated and therefore unmasked even when an AWS connection is configured. Those credentials appear **in the Airflow task log**, readable by any user with log-view permission on the Dag. `AzureBlobStorageToTeradataOperator` takes its storage account key from the connection, so the masker usually redacts the task-log copy; its exposure is the Teradata side. **Both** operators write the credentials into Teradata&amp;#39;s DBQL query logs and live monitoring views, where Airflow&amp;#39;s masking never applies and the values persist for that system&amp;#39;s log retention period.&lt;/p&gt;
+&lt;p&gt;Affects deployments using either operator against a private bucket or container without a Teradata `AUTHORIZATION` object. Users are advised to upgrade to `apache-airflow-providers-teradata` `3.7.0` or later, which keeps the credential-bearing statement out of the Airflow task log. Upgrading does not remove the credentials from Teradata&amp;#39;s query logs and monitoring views, which Airflow cannot redact: users should configure `teradata_authorization_name` with a Teradata `AUTHORIZATION` object so that credentials are never inlined, and should rotate any credentials previously used through the inline path.&lt;/p&gt;
+&lt;p&gt;&lt;strong&gt;Affected versions:&lt;/strong&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Apache Airflow Teradata provider (apache-airflow-providers-teradata): before 3.7.0&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;a href=&#34;https://airflow.apache.org/security/cve-2026-81862/&#34;&gt;Full advisory&lt;/a&gt; · &lt;a href=&#34;https://www.cve.org/CVERecord?id=CVE-2026-81862&#34;&gt;CVE-2026-81862 on cve.org&lt;/a&gt;&lt;/p&gt;
+</description>
+    </item>
+  </channel>
+</rss>
