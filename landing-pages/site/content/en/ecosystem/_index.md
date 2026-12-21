@@ -167,6 +167,8 @@ Apache Airflow releases the [Official Apache Airflow Community Chart](https://ai
 
 [dbt (data build tool)](https://docs.getdbt.com/) - Data transformation tool, [dbt jobs can be scheduled using Airflow](https://docs.getdbt.com/docs/deploy/deployment-tools).
 
+[Dexaflow](https://github.com/dexadata/dexaflow) - Open source (Apache 2.0) orchestrator with a Go control plane that runs DAGs written with the Apache Airflow Task SDK on Kubernetes, one container image per DAG, and serves the Apache Airflow UI.
+
 [Domino](https://github.com/Tauffer-Consulting/domino) - Domino is an open source Graphical User Interface platform for creating data and Machine Learning workflows (DAGs) with no-code, visually intuitive drag-and-drop actions. It is also a standard for publishing and sharing your Python code so it can be automatically used by anyone, directly in the GUI.
 
 [Elyra](https://github.com/elyra-ai/elyra) - Elyra provides a visual editor that enables data scientists to create AI pipelines in a low-code/no-code fashion.
