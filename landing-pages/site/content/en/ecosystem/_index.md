@@ -177,6 +177,8 @@ Apache Airflow releases the [Official Apache Airflow Community Chart](https://ai
 
 [Heimdall](https://github.com/patterninc/heimdall) - A lightweight, pluggable data orchestration and job execution platform (inspired by [Netflix Genie](https://github.com/Netflix/genie)) that abstracts data infrastructure behind a secure, consistent API. Airflow DAGs can submit and monitor jobs across engines like Spark, Snowflake, Trino, Clickhouse, Starrocks, and more without embedding credentials or infrastructure logic in the pipeline.
 
+[Kovallent](https://github.com/kovallent/kovallent) - A coding agent can audit Airflow DAG code through Kovallent's local MCP server, kov mcp, which checks it against a contract file in the repo for missing required parameters, hardcoded credentials and infrastructure pinned to one environment. No tool lets the agent declare a check passed; kov mcp is not a sandbox, and only CI is a gate.
+
 [Marquez](https://marquezproject.ai) - Marquez is an open source metadata service that maintains data provenance, shows how datasets are consumed and produced and centralizes dataset lifecycle management. Marquez can be used with Apache Airflow as an OpenLineage backend.
 
 [Meltano](https://www.meltano.com/) - Open source, self-hosted, CLI-first, debuggable, and extensible ELT tool that embraces [Singer](https://www.singer.io) for extraction and loading, leverages [dbt](https://www.getdbt.com) for transformation, and [integrates with Airflow for orchestration](https://docs.meltano.com/guide/orchestration).
