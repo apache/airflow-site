@@ -185,6 +185,8 @@ Apache Airflow releases the [Official Apache Airflow Community Chart](https://ai
 
 [Nexla](https://www.nexla.com/) - Build, transform, and manage data flows to and from databases, APIs, streams, SaaS services, events, and even emails. Use Nexla's Airflow Operator to trigger flows to start in other Operators when your Nexla flow finishes running.
 
+[OLake Go](https://olake.io/) - Open-source EL (Extract-Load) platform that writes Apache Iceberg tables or Parquet files to object storage. [Run OLake Go Sync on Kubernetes Using Apache Airflow](https://olake.io/blog/olake-airflow/).
+
 [Oozie to Airflow](https://github.com/GoogleCloudPlatform/oozie-to-airflow) - A tool to easily convert between [Apache Oozie](https://attic.apache.org/projects/oozie.html) workflows and Apache Airflow workflows.
 
 [OpenLineage](https://openlineage.io) - An open standard for the collection of data lineage, which can be used to trace the path of datasets as they traverse multiple systems including Apache Airflow.
