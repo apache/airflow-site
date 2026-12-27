@@ -135,6 +135,8 @@ If you would you like to be included on this page, please reach out to the [Apac
 
 [Airflow UniRate Provider](https://github.com/UniRate-API/airflow-provider-unirate) - Provides a Hook (`UniRateHook`) with a `unirate` connection type, Operators (`UniRateGetRateOperator`, `UniRateConvertOperator`) and a Sensor (`UniRateRateChangeSensor`) to fetch current currency exchange rates, convert amounts inside a DAG, and wait for a rate to move past a threshold, using the [UniRate API](https://unirateapi.com). Supports Airflow 2.10+ and 3.x. Available on [PyPI](https://pypi.org/project/airflow-provider-unirate/).
 
+[Airflow Grades.com Provider](https://github.com/smart-sites/airflow-provider-grades) - Provides a Hook (`GradesHook`) with a `grades` connection type, Operators (`GradesReviewsOperator`, `GradesReviewSummaryOperator`, `GradesSendReviewRequestOperator`) and a Sensor (`GradesNewReviewSensor`) to read a business's reviews from Google and other review sites, get review totals for a period, wait for new reviews or reviews that need a reply, and send review request emails with [Grades.com](https://www.grades.com). Supports Airflow 2.9+ and 3.x.
+
 [Airflow ArabyBot Provider](https://github.com/arabybot/airflow-provider-arabybot) - Provides a Hook (`ArabyBotHook`) with an `arabybot` connection type, Operators (`WhatsAppTemplateOperator`, `WhatsAppTextOperator`) and a Notifier (`WhatsAppNotifier`) to send WhatsApp messages from a DAG, or when one fails, over the official WhatsApp Business API through [ArabyBot](https://arabybot.com/integrations/airflow?lang=en). A retried task does not send its message twice. Supports Airflow 2.10+ and 3.x.
 
 ## Third Party Airflow Helm Charts
@@ -186,6 +188,8 @@ Apache Airflow releases the [Official Apache Airflow Community Chart](https://ai
 [Meltano](https://www.meltano.com/) - Open source, self-hosted, CLI-first, debuggable, and extensible ELT tool that embraces [Singer](https://www.singer.io) for extraction and loading, leverages [dbt](https://www.getdbt.com) for transformation, and [integrates with Airflow for orchestration](https://docs.meltano.com/guide/orchestration).
 
 [Nexla](https://www.nexla.com/) - Build, transform, and manage data flows to and from databases, APIs, streams, SaaS services, events, and even emails. Use Nexla's Airflow Operator to trigger flows to start in other Operators when your Nexla flow finishes running.
+
+[OLake Go](https://olake.io/) - Open-source EL (Extract-Load) platform that writes Apache Iceberg tables or Parquet files to object storage. [Run OLake Go Sync on Kubernetes Using Apache Airflow](https://olake.io/blog/olake-airflow/).
 
 [Oozie to Airflow](https://github.com/GoogleCloudPlatform/oozie-to-airflow) - A tool to easily convert between [Apache Oozie](https://attic.apache.org/projects/oozie.html) workflows and Apache Airflow workflows.
 
