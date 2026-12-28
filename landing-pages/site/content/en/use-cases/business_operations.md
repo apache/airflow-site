@@ -3,6 +3,10 @@ title: "Business Operations"
 linkTitle: "Business Operations"
 usecasedescription:
     text: "Many companies build their core business, data powered applications, on top of Apache Airflow."
+overview:
+    what: "Run the everyday work of a business, such as triaging support tickets, sending customer reports, and updating recommendations."
+    why: "This work spans many systems, and customers notice when it is late. Airflow connects those systems in one workflow, and shows you what ran, what failed, and why."
+weight: 20
 logo: "business-ops.png"
 blocktype: use-case
 ---

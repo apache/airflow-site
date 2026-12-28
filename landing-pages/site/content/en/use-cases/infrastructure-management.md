@@ -3,6 +3,10 @@ title: "Infrastructure Management"
 linkTitle: "Infrastructure Management"
 usecasedescription:
     text: "With Airflow you can spin up, manage and tear down your infrastructure at the exact time you need it."
+overview:
+    what: "Set up new servers, find and repair the ones that fail, and create cloud resources such as clusters only while they are needed."
+    why: "This work has many steps, long waits, and frequent failures. Airflow runs the steps in order, shows you where each one stands, and can shut down temporary resources when the work ends, even if it fails."
+weight: 60
 logo: "infrastructure-management.png"
 blocktype: use-case
 ---
