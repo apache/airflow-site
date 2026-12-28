@@ -3,6 +3,10 @@ title: "AI Agents"
 linkTitle: "AI Agents"
 usecasedescription:
     text: "Agents built in the SDK you choose can reach enterprise data through the Airflow connections your organization already governs."
+overview:
+    what: "Run AI agents on work such as researching a question or explaining a change in revenue."
+    why: "Agents need access to company data, and they can make mistakes or fail partway through. Airflow can limit what each agent can reach, let a person approve its actions, and continue a failed run from where it stopped."
+weight: 50
 logo: "ai-agents.png"
 blocktype: use-case
 ---

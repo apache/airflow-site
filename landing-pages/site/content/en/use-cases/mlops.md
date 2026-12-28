@@ -3,6 +3,10 @@ title: "MLOps"
 linkTitle: "MLOps"
 usecasedescription:
     text: "Airflow is the heart of the modern MLOps stack, orchestrating the entire machine learning lifecycle."
+overview:
+    what: "Prepare training data, train and test machine learning models, and use them to make predictions."
+    why: "Models become less accurate as the data changes, so they have to be retrained and tested regularly. Airflow runs this work on a schedule or when new data arrives, with the ML tools you already use. On Airflow 3.3 and later, a retry can reconnect to a training job that is still running."
+weight: 30
 logo: "mlops.png"
 blocktype: use-case
 ---
