@@ -4,7 +4,7 @@ linkTitle: "Document Processing"
 usecasedescription:
     text: "Turn documents into current, searchable data that AI applications can answer from."
 overview: "Turn filings, reports, and manuals into an index AI applications can search. Airflow keeps it current as files change, and retries can continue from the documents already finished."
-weight: 40
+weight: 28
 logo: "document-processing.png"
 blocktype: use-case
 ---
