@@ -121,6 +121,8 @@ If you would you like to be included on this page, please reach out to the [Apac
 
 [Airflow FoxAPIs Provider](https://github.com/OsakaSaul/airflow-provider-foxapis) - Provides a Hook and an Operator to read new private raise filings (SEC Form D) and US layoff records from the [FoxAPIs](https://foxapis.com) API in a DAG; each row links to its source.
 
+[Airflow cPanel Deploy Provider](https://github.com/arabyhost/airflow-provider-cpanel-deploy) - Provides a Hook (`CpanelHook`) with a `cpanel` connection type and an Operator (`CpanelDeployOperator`) to publish a folder, such as a report or a product feed, from a DAG to any cPanel hosting account with an API token, without SSH or FTP. Supports Airflow 2.10+ and 3.x. [Guide with a daily report example](https://arabyhost.com/en/guides/publish-airflow-reports/).
+
 [Airflow Nodecode Provider](https://github.com/nodecode-ai/airflow-provider-nodecode) - Provides a Hook (`NodecodeHook`) and Operators to run [Nodecode](https://nodecode.ai/) [Cyber v1](https://nodecode.ai/cyber) completions, read-only security audits with severity gates, and model discovery in Airflow DAGs. Supports Airflow 2.10+ and 3.x. Available on [PyPI](https://pypi.org/project/airflow-provider-nodecode/).
 
 &nbsp;
