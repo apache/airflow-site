@@ -3,7 +3,7 @@ title: "ETL/ELT"
 linkTitle: "ETL/ELT"
 usecasedescription:
     text: "Airflow extracts, transforms, and loads data from many systems, in the right order and on time."
-overview: "Move data from databases, files, and APIs into your warehouse. Airflow runs each step in order, retries failures, and can reconnect to Spark jobs that are still running."
+overview: "Move data from databases, files, and APIs into your warehouse. Airflow runs each step in order, can retry failures, and on Airflow 3.3 and later can reconnect to Spark, Databricks, and dbt Cloud jobs that are still running."
 weight: 10
 logo: "etl.png"
 blocktype: use-case
@@ -73,7 +73,7 @@ These Airflow features are useful for ETL/ELT:
 
 ## Talks from the Airflow community
 
-These Airflow Summit talks show how people use Airflow for ETL/ELT.
+These Airflow Summit talks show how people use Airflow for ETL/ELT. Each talk was selected by the Airflow Summit program committee, covers a real use case, and has a public recording.
 
 - **[Streamlining Data Pipelines Creation at Stripe with Airflow](https://airflowsummit.org/sessions/2026/streamlining-data-pipelines-creation-at-stripe-with-airflow/)**, Jiayu Yi (Stripe), Airflow Summit 2026. Engineers and analysts define a dataset in YAML or a web page, and the platform creates the Airflow tasks. It also finds the upstream tasks that each dataset depends on. [Slides](https://airflowsummit.org/slides/2026/streamlining-data-pipelines-creation-at-stripe-with-airflow.pdf) | [Video](https://www.youtube.com/watch?v=XICyDvu0OxA)
 - **[Healthcare Interoperability Meets Airflow Extensibility](https://airflowsummit.org/sessions/2026/healthcare-interoperability-meets-airflow-extensibility/)**, Wyatt Shapiro (Zivian Health), Airflow Summit 2026. Zivian Health collects data from the electronic health record systems that its customers use. Each system has its own connector, and Dags are generated from a configuration for each customer. [Slides](https://airflowsummit.org/slides/2026/healthcare-interoperability.pdf) | [Video](https://www.youtube.com/watch?v=O3bom_cpCLM)

@@ -71,7 +71,7 @@ To use an open model, you run a model server such as Ollama, vLLM, or LM Studio,
 
 ## Talks from the Airflow community
 
-These Airflow Summit talks show how people use Airflow for document processing.
+These Airflow Summit talks show how people use Airflow for document processing. Each talk was selected by the Airflow Summit program committee, covers a real use case, and has a public recording.
 
 - **[From Hours to Minutes: Orchestrating Local LLMs for Sensitive Data Pipelines with Apache Airflow](https://airflowsummit.org/sessions/2026/from-hours-to-minutes-orchestrating-local-llms-for-sensitive-data-pipelines-with-apache-airflow/)**, Chhayank Jain (Visa), Airflow Summit 2026. This talk covers seven patterns for extracting structured data from documents with locally hosted models, including batching, validation, safe retries, and sending uncertain results to a person. [Slides](https://airflowsummit.org/slides/2026/from-hours-to-minutes-orchestrating.pdf) | [Video](https://www.youtube.com/watch?v=b3DYOJbcjow)
 - **[Orchestrating and Testing RAG Pipelines with Airflow](https://airflowsummit.org/sessions/2026/orchestrating-and-testing-rag-pipelines-with-airflow/)**, Shrividya Hegde, Airflow Summit 2026. New documents are loaded into a staging index, and the quality of the answers is tested. The production index is updated after every check passes. The example code is public. [Slides](https://airflowsummit.org/slides/2026/orchestrating-and-testing.pdf) | [Video](https://www.youtube.com/watch?v=msgNRIEDBnU)
