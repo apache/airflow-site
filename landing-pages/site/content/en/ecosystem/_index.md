@@ -145,6 +145,8 @@ If you would you like to be included on this page, please reach out to the [Apac
 
 [Airflow Skip The Rest Provider](https://github.com/LaunchYay/airflow-provider-skip-the-rest) - Provides a Hook (`SkipTheRestHook`), an Operator (`SoftwareCostOperator`) and a Sensor (`SoftwarePriceSensor`) to read what online software costs for a number of people, each price with the vendor's own page and the day it was last seen there, and to wait until a price moves, using the free [Skip The Rest API](https://skiptherest.com/api). No key or connection needed. Supports Airflow 2.10+ and 3.x.
 
+[Airflow Automatio Provider](https://github.com/automatio-co/airflow-provider-automatio) - Provides a Hook (`AutomatioHook`) with an `automatio` connection type and Operators (`AutomatioRunTaskOperator`, `AutomatioSearchWebOperator`, `AutomatioReadPageOperator`, `AutomatioScreenshotOperator`) to give the [Automatio](https://automatio.ai) agent a goal and wait for the result, search the web, read a page as Markdown and take a screenshot. The task operator can defer to the triggerer while it waits. Supports Airflow 2.10+ and 3.x.
+
 ## Third Party Airflow Helm Charts
 
 Apache Airflow releases the [Official Apache Airflow Community Chart](https://airflow.apache.org/docs/helm-chart/stable/index.html) as of early 2021 but historically there were few other popular charts
