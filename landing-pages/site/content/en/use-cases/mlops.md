@@ -3,9 +3,7 @@ title: "MLOps"
 linkTitle: "MLOps"
 usecasedescription:
     text: "Airflow runs the steps of a machine learning workflow, from preparing data to training, deployment, and evaluation."
-overview:
-    what: "Prepare training data, train and test machine learning models, and use them to make predictions."
-    why: "Models become less accurate as the data changes, so they have to be retrained and tested regularly. Airflow runs this work on a schedule or when new data arrives, with the ML tools you already use. On Airflow 3.3 and later, a retry can reconnect to a training job that is still running."
+overview: "Prepare data, then train, test, and run models. Airflow retrains them on a schedule or when new data arrives, and on Airflow 3.3 and later can reconnect to training jobs that are still running."
 weight: 30
 logo: "mlops.png"
 blocktype: use-case
@@ -61,7 +59,7 @@ These Airflow features are useful for MLOps:
 
 ## Talks from the Airflow community
 
-These Airflow Summit talks show how people use Airflow for MLOps. Read [how the talks are selected](/use-cases/#how-talks-are-selected).
+These Airflow Summit talks show how people use Airflow for MLOps. Each talk was selected by the Airflow Summit program committee, covers a real use case, and has a public recording.
 
 - **[Orchestrating 100 ML Models using Airflow](https://airflowsummit.org/sessions/2026/orchestrating-100-ml-models-using-airflow/)**, Ryan Stevens (Ramp), Airflow Summit 2026. Ramp grew from a few models to nearly 100 in production. The talk covers data quality checks, scheduling based on data updates, and Slack notifications for debugging. [Video](https://www.youtube.com/watch?v=bqwHms5f0gg)
 - **[Taming the MLOps Zoo: Orchestrating and Monitoring Models with Airflow](https://airflowsummit.org/sessions/2026/taming-the-mlops-zoo-orchestrating-and-monitoring-models-with-airflow/)**, Lindy Bustabad (Pendo), Airflow Summit 2026. Pendo runs different kinds of models on different schedules, and checks them daily for drift and data problems. An agent suggests which problem to look at first. [Slides](https://airflowsummit.org/slides/2026/taming-the-mlops-zoo-orchestrating.pdf) | [Video](https://www.youtube.com/watch?v=DW_qqXGDhTI)

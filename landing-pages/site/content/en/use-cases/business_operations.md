@@ -3,9 +3,7 @@ title: "Business Operations"
 linkTitle: "Business Operations"
 usecasedescription:
     text: "Companies use Airflow to run business operations that are built on data, such as dynamic pricing, supply chain management, or marketing automation."
-overview:
-    what: "Run the everyday work of a business, such as triaging support tickets, sending customer reports, and updating recommendations."
-    why: "This work spans many systems, and customers notice when it is late. Airflow connects those systems in one workflow, and shows you what ran, what failed, and why."
+overview: "Triage support tickets, send customer reports, and update recommendations. Airflow connects the systems involved in one workflow, and shows you what ran, what failed, and why."
 weight: 20
 logo: "business-ops.png"
 blocktype: use-case
@@ -57,7 +55,7 @@ These Airflow features are useful for business operations:
 
 ## Talks from the Airflow community
 
-These Airflow Summit talks show how people use Airflow for business operations. Read [how the talks are selected](/use-cases/#how-talks-are-selected).
+These Airflow Summit talks show how people use Airflow for business operations. Each talk was selected by the Airflow Summit program committee, covers a real use case, and has a public recording.
 
 - **[Self-Service DAGs: Event-Driven Design for GitHub Actions and Airflow at Lyft](https://airflowsummit.org/sessions/2026/self-service-dags-event-driven-design-for-github-actions-and-airflow-at-lyft/)**, Ken Obata (Lyft), Airflow Summit 2026. Ken Obata builds a data platform that supports dynamic ride pricing at Lyft. Analysts and scientists set the rules for how much drivers are paid, and those rules are kept in GitHub. When someone proposes a change, Airflow runs the checks it needs and shows the results in GitHub. The change can't be merged until the checks pass, and no data engineer has to be involved. [Slides](https://airflowsummit.org/slides/2026/self-service-dags-event.pdf) | [Video](https://www.youtube.com/watch?v=F_08XtMlmm4)
 - **[How Airflow Runs The Weather](https://airflowsummit.org/sessions/2025/how-airflow-runs-the-weather/)**, Eloi Codina Torras (Meteosim), Airflow Summit 2025. Meteosim runs more than 600 weather and air quality simulations every day on a computing cluster. Its customers use them to plan operations and respond to emergencies. [Slides](https://airflowsummit.org/slides/2025/how-airflow-runs-the-weather.pdf) | [Video](https://www.youtube.com/watch?v=B0_kdNYQpiU)

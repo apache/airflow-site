@@ -3,9 +3,7 @@ title: "Event-Driven Pipelines"
 linkTitle: "Event-Driven Pipelines"
 usecasedescription:
     text: "Airflow can start a pipeline when something happens, such as a file arriving or a message landing in a queue."
-overview:
-    what: "Start work when something happens, such as a file arriving, a message landing in a queue, or another team finishing its data."
-    why: "Data often doesn't arrive on a schedule. Airflow 3 can watch for events and start the right Dag soon after they happen, with the same retries, logs, and alerts as your scheduled work."
+overview: "Start work when a file arrives, a message lands in a queue, or another team's data is ready. Airflow gives event-driven runs the same retries, logs, and alerts as scheduled ones."
 weight: 15
 logo: "event-driven-pipelines.png"
 blocktype: use-case
@@ -65,7 +63,7 @@ These Airflow features are useful for event-driven pipelines:
 
 ## Talks from the Airflow community
 
-These Airflow Summit talks show how people use Airflow for event-driven pipelines. Read [how the talks are selected](/use-cases/#how-talks-are-selected).
+These Airflow Summit talks show how people use Airflow for event-driven pipelines. Each talk was selected by the Airflow Summit program committee, covers a real use case, and has a public recording.
 
 - **[From Cron to Assets: Event-Driven Drone Telemetry Ingestion with Airflow](https://airflowsummit.org/sessions/2026/from-cron-to-assets-event-driven-drone-telemetry-ingestion-with-airflow/)**, Charles Adetiloye and Bryan Johns (MavenCode), Airflow Summit 2026. Each drone flight is processed when its log finishes uploading, instead of checking every five minutes. The talk also covers how to avoid processing a file that is only partly uploaded. [Slides](https://airflowsummit.org/slides/2026/from-cron-to-assets-event-driven.pdf) | [Video](https://www.youtube.com/watch?v=hFA6eNBM1mM)
 - **[Airflow to the rescue: managing chemical emergencies](https://airflowsummit.org/sessions/2026/airflow-to-the-rescue-managing-chemical-emergencies/)**, Eloi Codina Torras (Meteosim), Airflow Summit 2026. During a chemical emergency, a Dag decides which simulations to run and publishes the results in less than two minutes. The same Airflow deployment also runs daily weather forecasts on a schedule. [Slides](https://airflowsummit.org/slides/2026/airflow-to-the-rescue-managing-chemical-emergencies.pdf) | [Video](https://www.youtube.com/watch?v=Tp2TNKunGDw)

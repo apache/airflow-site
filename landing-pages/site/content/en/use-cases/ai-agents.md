@@ -3,10 +3,8 @@ title: "AI Agents"
 linkTitle: "AI Agents"
 usecasedescription:
     text: "Agents built in the SDK you choose can reach enterprise data through the Airflow connections your organization already governs."
-overview:
-    what: "Run AI agents on work such as researching a question or explaining a change in revenue."
-    why: "Agents need access to company data, and they can make mistakes or fail partway through. Airflow can limit what each agent can reach, let a person approve its actions, and continue a failed run from where it stopped."
-weight: 50
+overview: "Put agents to work on research and analysis. Airflow limits what they can access, lets people approve their actions, and can continue failed runs from where they stopped."
+weight: 25
 logo: "ai-agents.png"
 blocktype: use-case
 ---
@@ -72,7 +70,7 @@ Durable execution, usage limits, and toolsets work with `AgentOperator` and `@ta
 
 ## Talks from the Airflow community
 
-These Airflow Summit talks show how people use Airflow for AI agents. Read [how the talks are selected](/use-cases/#how-talks-are-selected).
+These Airflow Summit talks show how people use Airflow for AI agents. Each talk was selected by the Airflow Summit program committee, covers a real use case, and has a public recording.
 
 - **[Beyond Containers: Securely Orchestrating AI Agents with Strong Isolation in Airflow](https://airflowsummit.org/sessions/2026/beyond-containers-securely-orchestrating-ai-agents-with-strong-isolation-in-airflow/)**, Uriel Muñoz and Diego Zimmerman (Marvik), Airflow Summit 2026. This talk compares four ways to isolate agent tasks on Kubernetes, from standard containers to separate virtual machines, and the cost of each. [Slides](https://airflowsummit.org/slides/2026/beyond-containers-securely-orchestrating.pdf) | [Video](https://www.youtube.com/watch?v=iq-PKEilACA)
 - **[Airflow as a Platform for Agentic AI Digital Products Within Enterprises](https://airflowsummit.org/sessions/2025/airflow-as-a-platform-for-agentic-ai/)**, Peeyush Rai (Weav.ai) and Vikram Koka, Airflow Summit 2025. An insurance workflow gathers the financial data needed for a decision, and uses human review to handle AI hallucinations. [Video](https://www.youtube.com/watch?v=fE1lCSH8rxM)

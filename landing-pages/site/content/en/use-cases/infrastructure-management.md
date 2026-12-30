@@ -3,9 +3,7 @@ title: "Infrastructure Management"
 linkTitle: "Infrastructure Management"
 usecasedescription:
     text: "With Airflow you can set up, manage, and tear down your infrastructure when you need it."
-overview:
-    what: "Set up new servers, find and repair the ones that fail, and create cloud resources such as clusters only while they are needed."
-    why: "This work has many steps, long waits, and frequent failures. Airflow runs the steps in order, shows you where each one stands, and can shut down temporary resources when the work ends, even if it fails."
+overview: "Set up servers, repair the ones that fail, and create clusters only while you need them. Airflow runs each step in order, and can shut down temporary resources even if the work fails."
 weight: 60
 logo: "infrastructure-management.png"
 blocktype: use-case
@@ -56,7 +54,7 @@ These Airflow features are useful for infrastructure management:
 
 ## Talks from the Airflow community
 
-These Airflow Summit talks show how people use Airflow for infrastructure management. Read [how the talks are selected](/use-cases/#how-talks-are-selected).
+These Airflow Summit talks show how people use Airflow for infrastructure management. Each talk was selected by the Airflow Summit program committee, covers a real use case, and has a public recording.
 
 - **[Unlocking the Power of Airflow Beyond Data Engineering at Cloudflare](https://airflowsummit.org/sessions/2024/unlocking-the-power-of-airflow-beyond-data-engineering-at-cloudflare/)**, Jet Mariscal (Cloudflare), Airflow Summit 2024. Cloudflare uses Airflow to diagnose and recover bare metal servers automatically. It also sets up new servers without manual steps, to roll out GPUs in more than 150 cities. [Video](https://www.youtube.com/watch?v=zm9XfM3F0eg)
 - **[DAGs Move Robots: Closed‑Loop Orchestration for Silicon Validation Labs with Airflow](https://airflowsummit.org/sessions/2026/dags-move-robots-closed-loop-orchestration-for-silicon-validation-labs-with-airflow/)**, Dheeraj Turaga, Deva Madhavan, and Shubham Raj (Qualcomm), Airflow Summit 2026. Airflow schedules robots and test equipment in chip validation labs around the world. It replaced reservations kept in spreadsheets. [Slides](https://airflowsummit.org/slides/2026/dags-move-robots-closed.pdf) | [Video](https://www.youtube.com/watch?v=tNDZHpU3aAA)
