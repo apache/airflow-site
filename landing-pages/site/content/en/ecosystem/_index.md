@@ -127,6 +127,8 @@ If you would you like to be included on this page, please reach out to the [Apac
 
 [Airflow Nodecode Provider](https://github.com/nodecode-ai/airflow-provider-nodecode) - Provides a Hook (`NodecodeHook`) and Operators to run [Nodecode](https://nodecode.ai/) [Cyber v1](https://nodecode.ai/cyber) completions, read-only security audits with severity gates, and model discovery in Airflow DAGs. Supports Airflow 2.10+ and 3.x. Available on [PyPI](https://pypi.org/project/airflow-provider-nodecode/).
 
+[Airflow Imagera Provider](https://github.com/alexadams6ix/airflow-provider-imagera) - Provides a Hook (`ImageraHook`) with an `imagera` connection type, an Operator (`ImageraRunOperator`, also deferrable) and a Sensor (`ImageraRunSensor`) to make images, videos, audio and 3D models through [Imagera](https://imagera.ai/). A retried task finds the run it had started and is not charged twice, and a run above your price limit is never started. Supports Airflow 2.10+ and 3.x. Available on [PyPI](https://pypi.org/project/airflow-provider-imagera/).
+
 &nbsp;
 
 [Airflow Giky API Media Review Provider](https://github.com/shisan12323/giky-api-airflow-media-review) - Provides a Hook and a rescheduling Sensor for existing [Giky API](https://gikyapi.com/) image and video tasks. Passes the task ID, state, and review decision through XCom. Supports Airflow 3.4.
