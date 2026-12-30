@@ -55,7 +55,7 @@ These Airflow features are useful for business operations:
 
 ## Talks from the Airflow community
 
-These Airflow Summit talks show how people use Airflow for business operations. Read [how the talks are selected](/use-cases/#how-talks-are-selected).
+These Airflow Summit talks show how people use Airflow for business operations.
 
 - **[Self-Service DAGs: Event-Driven Design for GitHub Actions and Airflow at Lyft](https://airflowsummit.org/sessions/2026/self-service-dags-event-driven-design-for-github-actions-and-airflow-at-lyft/)**, Ken Obata (Lyft), Airflow Summit 2026. Ken Obata builds a data platform that supports dynamic ride pricing at Lyft. Analysts and scientists set the rules for how much drivers are paid, and those rules are kept in GitHub. When someone proposes a change, Airflow runs the checks it needs and shows the results in GitHub. The change can't be merged until the checks pass, and no data engineer has to be involved. [Slides](https://airflowsummit.org/slides/2026/self-service-dags-event.pdf) | [Video](https://www.youtube.com/watch?v=F_08XtMlmm4)
 - **[How Airflow Runs The Weather](https://airflowsummit.org/sessions/2025/how-airflow-runs-the-weather/)**, Eloi Codina Torras (Meteosim), Airflow Summit 2025. Meteosim runs more than 600 weather and air quality simulations every day on a computing cluster. Its customers use them to plan operations and respond to emergencies. [Slides](https://airflowsummit.org/slides/2025/how-airflow-runs-the-weather.pdf) | [Video](https://www.youtube.com/watch?v=B0_kdNYQpiU)

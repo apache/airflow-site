@@ -73,7 +73,7 @@ These Airflow features are useful for ETL/ELT:
 
 ## Talks from the Airflow community
 
-These Airflow Summit talks show how people use Airflow for ETL/ELT. Read [how the talks are selected](/use-cases/#how-talks-are-selected).
+These Airflow Summit talks show how people use Airflow for ETL/ELT.
 
 - **[Streamlining Data Pipelines Creation at Stripe with Airflow](https://airflowsummit.org/sessions/2026/streamlining-data-pipelines-creation-at-stripe-with-airflow/)**, Jiayu Yi (Stripe), Airflow Summit 2026. Engineers and analysts define a dataset in YAML or a web page, and the platform creates the Airflow tasks. It also finds the upstream tasks that each dataset depends on. [Slides](https://airflowsummit.org/slides/2026/streamlining-data-pipelines-creation-at-stripe-with-airflow.pdf) | [Video](https://www.youtube.com/watch?v=XICyDvu0OxA)
 - **[Healthcare Interoperability Meets Airflow Extensibility](https://airflowsummit.org/sessions/2026/healthcare-interoperability-meets-airflow-extensibility/)**, Wyatt Shapiro (Zivian Health), Airflow Summit 2026. Zivian Health collects data from the electronic health record systems that its customers use. Each system has its own connector, and Dags are generated from a configuration for each customer. [Slides](https://airflowsummit.org/slides/2026/healthcare-interoperability.pdf) | [Video](https://www.youtube.com/watch?v=O3bom_cpCLM)

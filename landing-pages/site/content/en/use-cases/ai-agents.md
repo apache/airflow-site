@@ -70,7 +70,7 @@ Durable execution, usage limits, and toolsets work with `AgentOperator` and `@ta
 
 ## Talks from the Airflow community
 
-These Airflow Summit talks show how people use Airflow for AI agents. Read [how the talks are selected](/use-cases/#how-talks-are-selected).
+These Airflow Summit talks show how people use Airflow for AI agents.
 
 - **[Beyond Containers: Securely Orchestrating AI Agents with Strong Isolation in Airflow](https://airflowsummit.org/sessions/2026/beyond-containers-securely-orchestrating-ai-agents-with-strong-isolation-in-airflow/)**, Uriel Muñoz and Diego Zimmerman (Marvik), Airflow Summit 2026. This talk compares four ways to isolate agent tasks on Kubernetes, from standard containers to separate virtual machines, and the cost of each. [Slides](https://airflowsummit.org/slides/2026/beyond-containers-securely-orchestrating.pdf) | [Video](https://www.youtube.com/watch?v=iq-PKEilACA)
 - **[Airflow as a Platform for Agentic AI Digital Products Within Enterprises](https://airflowsummit.org/sessions/2025/airflow-as-a-platform-for-agentic-ai/)**, Peeyush Rai (Weav.ai) and Vikram Koka, Airflow Summit 2025. An insurance workflow gathers the financial data needed for a decision, and uses human review to handle AI hallucinations. [Video](https://www.youtube.com/watch?v=fE1lCSH8rxM)
