@@ -63,6 +63,8 @@ If you would you like to be included on this page, please reach out to the [Apac
 
 [Pre-installed Apache Airflow at HOSTKEY](https://hostkey.com/apps/data-science/apache-airflow/) - Ready-to-use Apache Airflow on rented virtual (VPS) or dedicated servers in Europe, the USA and Turkey.
 
+[Apache Airflow template for Control Plane](https://docs.controlplane.com/template-catalog/templates/airflow) - Runs the official Airflow image with the CeleryExecutor, a Redis broker and a PostgreSQL metadata database.
+
 &nbsp;
 
 ## Third Party Airflow Plugins and Providers
