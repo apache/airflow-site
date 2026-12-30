@@ -3,9 +3,7 @@ title: "ETL/ELT"
 linkTitle: "ETL/ELT"
 usecasedescription:
     text: "Airflow extracts, transforms, and loads data from many systems, in the right order and on time."
-overview:
-    what: "Extract data from databases, files, and APIs, clean and transform it, and load it into a warehouse for dashboards and reports."
-    why: "A report depends on many steps that have to finish in the right order, and any of them can fail. Airflow runs the steps in order, and can retry the ones that fail. On Airflow 3.3 and later, a retry can reconnect to a Spark job that is still running, instead of starting it again."
+overview: "Move data from databases, files, and APIs into your warehouse. Airflow runs each step in order, retries failures, and can reconnect to Spark jobs that are still running."
 weight: 10
 logo: "etl.png"
 blocktype: use-case

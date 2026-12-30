@@ -3,9 +3,7 @@ title: "MLOps"
 linkTitle: "MLOps"
 usecasedescription:
     text: "Airflow runs the steps of a machine learning workflow, from preparing data to training, deployment, and evaluation."
-overview:
-    what: "Prepare training data, train and test machine learning models, and use them to make predictions."
-    why: "Models become less accurate as the data changes, so they have to be retrained and tested regularly. Airflow runs this work on a schedule or when new data arrives, with the ML tools you already use. On Airflow 3.3 and later, a retry can reconnect to a training job that is still running."
+overview: "Prepare data, then train, test, and run models. Airflow retrains them on a schedule or when new data arrives, and can reconnect to training jobs that are still running."
 weight: 30
 logo: "mlops.png"
 blocktype: use-case

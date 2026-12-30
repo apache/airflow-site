@@ -3,9 +3,7 @@ title: "Document Processing"
 linkTitle: "Document Processing"
 usecasedescription:
     text: "Turn documents into current, searchable data that AI applications can answer from."
-overview:
-    what: "Read filings, reports, manuals, and other documents, and index them so that AI applications can answer questions from them."
-    why: "Documents are added and changed all the time, and the index has to keep up with them. Airflow updates the index on a schedule or when new files arrive, and a retry can continue from the documents already finished."
+overview: "Turn filings, reports, and manuals into an index AI applications can search. Airflow keeps it current as files change, and retries can continue from the documents already finished."
 weight: 40
 logo: "document-processing.png"
 blocktype: use-case

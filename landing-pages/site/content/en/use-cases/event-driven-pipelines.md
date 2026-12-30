@@ -3,9 +3,7 @@ title: "Event-Driven Pipelines"
 linkTitle: "Event-Driven Pipelines"
 usecasedescription:
     text: "Airflow can start a pipeline when something happens, such as a file arriving or a message landing in a queue."
-overview:
-    what: "Start work when something happens, such as a file arriving, a message landing in a queue, or another team finishing its data."
-    why: "Data often doesn't arrive on a schedule. Airflow 3 can watch for events and start the right Dag soon after they happen, with the same retries, logs, and alerts as your scheduled work."
+overview: "Start work when a file arrives, a message lands in a queue, or another team's data is ready. Airflow gives event-driven runs the same retries, logs, and alerts as scheduled ones."
 weight: 15
 logo: "event-driven-pipelines.png"
 blocktype: use-case

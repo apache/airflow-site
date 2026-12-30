@@ -3,9 +3,7 @@ title: "Business Operations"
 linkTitle: "Business Operations"
 usecasedescription:
     text: "Companies use Airflow to run business operations that are built on data, such as dynamic pricing, supply chain management, or marketing automation."
-overview:
-    what: "Run the everyday work of a business, such as triaging support tickets, sending customer reports, and updating recommendations."
-    why: "This work spans many systems, and customers notice when it is late. Airflow connects those systems in one workflow, and shows you what ran, what failed, and why."
+overview: "Triage support tickets, send customer reports, and update recommendations. Airflow connects the systems involved in one workflow, and shows you what ran, what failed, and why."
 weight: 20
 logo: "business-ops.png"
 blocktype: use-case
