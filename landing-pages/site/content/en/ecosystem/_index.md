@@ -65,6 +65,8 @@ If you would you like to be included on this page, please reach out to the [Apac
 
 [Apache Airflow template for Control Plane](https://docs.controlplane.com/template-catalog/templates/airflow) - Runs the official Airflow image with the CeleryExecutor, a Redis broker and a PostgreSQL metadata database.
 
+[Apache Airflow on Runcrate](https://www.runcrate.ai/docs/integrations/airflow) - Runs Apache Airflow on Runcrate GPU instances using Docker Compose or a Python virtualenv, with persistent volumes and ephemeral GPU task execution via the Runcrate CLI and Python SDK.
+
 &nbsp;
 
 ## Third Party Airflow Plugins and Providers
