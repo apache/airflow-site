@@ -151,6 +151,8 @@ If you would you like to be included on this page, please reach out to the [Apac
 
 [Airflow Automatio Provider](https://github.com/automatio-co/airflow-provider-automatio) - Provides a Hook (`AutomatioHook`) with an `automatio` connection type and Operators (`AutomatioRunTaskOperator`, `AutomatioSearchWebOperator`, `AutomatioReadPageOperator`, `AutomatioScreenshotOperator`) to give the [Automatio](https://automatio.ai) agent a goal and wait for the result, search the web, read a page as Markdown and take a screenshot. The task operator can defer to the triggerer while it waits. Supports Airflow 2.10+ and 3.x.
 
+[Airflow exchangerates.dev Provider](https://github.com/lavrox/exchangerates-integration-airflow) - Provides a Hook (`ExchangeratesDevHook`) with an `exchangerates_dev` connection type, Operators (`ExchangeratesDevRatesOperator`, `ExchangeratesDevTimeSeriesOperator`, `ExchangeratesDevConvertOperator`) and a Sensor (`ExchangeratesDevRateSensor`) to fetch latest and historical currency exchange rates, get daily rates for a date range, convert amounts inside a DAG, and wait for a rate to pass a level, using the [exchangerates.dev](https://exchangerates.dev) API. Supports Airflow 2.10+ and 3.x. Available on [PyPI](https://pypi.org/project/airflow-provider-exchangerates-dev/).
+
 ## Third Party Airflow Helm Charts
 
 Apache Airflow releases the [Official Apache Airflow Community Chart](https://airflow.apache.org/docs/helm-chart/stable/index.html) as of early 2021 but historically there were few other popular charts
