@@ -153,6 +153,8 @@ If you would you like to be included on this page, please reach out to the [Apac
 
 [Airflow exchangerates.dev Provider](https://github.com/lavrox/exchangerates-integration-airflow) - Provides a Hook (`ExchangeratesDevHook`) with an `exchangerates_dev` connection type, Operators (`ExchangeratesDevRatesOperator`, `ExchangeratesDevTimeSeriesOperator`, `ExchangeratesDevConvertOperator`) and a Sensor (`ExchangeratesDevRateSensor`) to fetch latest and historical currency exchange rates, get daily rates for a date range, convert amounts inside a DAG, and wait for a rate to pass a level, using the [exchangerates.dev](https://exchangerates.dev) API. Supports Airflow 2.10+ and 3.x. Available on [PyPI](https://pypi.org/project/airflow-provider-exchangerates-dev/).
 
+[Airflow Storage Protect Provider](https://github.com/andrastoth1980/storage-protect-airflow-provider) - Provides a Hook (`StorageProtectHook`), read-only Operators and Sensors to query, monitor and audit IBM Storage Protect (formerly Spectrum Protect / TSM) servers through the Operations Center REST API or the Linux `dsmadmc` CLI. Independent third-party project, not affiliated with or endorsed by The Apache Software Foundation or IBM. Supports Airflow 2.11 and 3.x. Available on [PyPI](https://pypi.org/project/storage-protect-airflow-provider/).
+
 ## Third Party Airflow Helm Charts
 
 Apache Airflow releases the [Official Apache Airflow Community Chart](https://airflow.apache.org/docs/helm-chart/stable/index.html) as of early 2021 but historically there were few other popular charts
